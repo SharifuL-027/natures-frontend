@@ -211,7 +211,7 @@ const MilkShowcase = () => {
             className="lg:col-span-4 text-left"
           >
             {/* Two-tone Heading */}
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] outfit-bold text-[#1F2A8C] leading-[1.16] tracking-tight">
+            <h2 className="text-3xl lg:text-[40px] outfit-bold text-[#1F2A8C] leading-[1.16] tracking-tight">
               Our products{" "}
               <span className="text-[#48AD3E]">are based</span>
               <br />
