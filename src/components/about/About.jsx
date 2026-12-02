@@ -1,14 +1,8 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  AnimatePresence,
-} from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Check,
-  Play,
   X,
   Leaf,
   Milk,
@@ -62,7 +56,6 @@ const featurePillars = [
   },
 ];
 
-// শুধুমাত্র Cow Milk ও Farm কেন্দ্রিক ৩টি স্ট্যাট কার্ড
 const farmStats = [
   {
     id: 1,
@@ -118,15 +111,6 @@ const galleryPhotos = [
 
 const About = () => {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
-  const [isStoryModalOpen, setIsStoryModalOpen] = useState(false);
-
-  // মাঝখানের গরুর সেকশনের জন্য Smooth Scroll Parallax Hook
-  const parallaxRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: parallaxRef,
-    offset: ["start end", "end start"],
-  });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], ["-18%", "18%"]);
 
   return (
     <div className="w-full bg-white overflow-hidden">
@@ -181,7 +165,6 @@ const About = () => {
       {/* ================= 2. FARM STORY + 4 FEATURE PILLARS ================= */}
       <section className="w-full py-16 sm:py-24 bg-white">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-          {/* Top 2-Column Story Row */}
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-14">
             {/* Left Text */}
             <motion.div
@@ -276,25 +259,15 @@ const About = () => {
         </div>
       </section>
 
-      {/* ================= 3. PARALLAX COW SECTION (গরুর প্যারালাক্স সেকশন) ================= */}
+      {/* ================= 3. PURE FIXED PARALLAX COW SECTION (NO VIDEO) ================= */}
       <section
-        ref={parallaxRef}
-        className="relative w-full h-[400px] sm:h-[470px] lg:h-[520px] flex items-center justify-center overflow-hidden bg-[#101854]"
+        style={{ backgroundImage: `url(${parallaxCowsImg})` }}
+        className="relative w-full h-[400px] sm:h-[460px] lg:h-[520px] flex items-center justify-center bg-cover bg-center bg-no-repeat md:bg-fixed overflow-hidden"
       >
-        {/* Parallax Moving Cow Background Image */}
-        <motion.div
-          style={{ y: parallaxY }}
-          className="absolute -inset-y-24 inset-x-0 w-full h-[140%] pointer-events-none"
-        >
-          <img
-            src={parallaxCowsImg}
-            alt="Nature's Dairy Pasture Cows"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#101854]/60 via-black/45 to-[#101854]/65" />
-        </motion.div>
+        {/* Dark Contrast Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#101854]/60 via-black/45 to-[#101854]/65" />
 
-        {/* Center Text & Pulse Play Button */}
+        {/* Center Clean Typography */}
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -302,7 +275,7 @@ const About = () => {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 max-w-2xl mx-auto px-4 text-center"
         >
-          <span className="inline-block px-4 py-1 rounded-full bg-white/15 backdrop-blur-xs text-[#68D35E] text-xs font-bold tracking-wider uppercase mb-3">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-xs text-[#68D35E] text-xs font-bold tracking-wider uppercase mb-3.5">
             Ethical Dairy Farming
           </span>
 
@@ -311,29 +284,13 @@ const About = () => {
             <br />
             and Fresh Cow Milk
           </h2>
-
-          {/* Animated Play / Farm Tour Trigger Button */}
-          <div className="mt-7 flex justify-center">
-            <motion.button
-              type="button"
-              onClick={() => setIsStoryModalOpen(true)}
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.94 }}
-              aria-label="Watch our farm process"
-              className="relative w-16 h-16 rounded-full bg-white text-[#1F2A8C] hover:bg-[#48AD3E] hover:text-white flex items-center justify-center shadow-xl transition-colors duration-300 cursor-pointer"
-            >
-              {/* Soft Ripple Ring */}
-              <span className="absolute inset-0 rounded-full bg-white/40 animate-ping pointer-events-none" />
-              <Play className="w-6 h-6 fill-current ml-0.5" />
-            </motion.button>
-          </div>
         </motion.div>
       </section>
 
       {/* ================= 4. FARM STATS + PHOTO GALLERY ================= */}
       <section className="relative w-full py-20 sm:py-28 bg-gradient-to-b from-white via-[#F7F4EB]/55 to-[#F7F4EB]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-          {/* 3-Column Visual Stats Row (ছবির মতো ওপরে ছবি ও নিচে বড় সংখ্যা) */}
+          {/* 3-Column Visual Stats Row */}
           <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 text-center">
             {farmStats.map((stat, idx) => (
               <motion.div
@@ -473,59 +430,6 @@ const About = () => {
               />
               <div className="p-4 text-center font-bold text-[#1F2A8C]">
                 {selectedPhoto.title}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ================= FARM PROCESS MODAL (Play Button Click) ================= */}
-      <AnimatePresence>
-        {isStoryModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsStoryModalOpen(false)}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-xl w-full bg-white rounded-3xl p-7 sm:p-9 shadow-2xl text-left"
-            >
-              <button
-                onClick={() => setIsStoryModalOpen(false)}
-                aria-label="Close modal"
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 text-[#1F2A8C] flex items-center justify-center hover:bg-[#48AD3E] hover:text-white transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <span className="text-xs font-bold uppercase tracking-wider text-[#48AD3E]">
-                From Farm To Doorstep
-              </span>
-              <h3 className="mt-1.5 text-2xl outfit-bold text-[#1F2A8C]">
-                How We Ensure 100% Pure Cow Milk
-              </h3>
-              <div className="mt-4 space-y-3 text-sm text-slate-600 leading-relaxed">
-                <p>
-                  <strong className="text-[#1F2A8C]">1. 4:30 AM Milking:</strong>{" "}
-                  Our healthy pasture-raised cows are milked hygienically every
-                  dawn without any artificial hormones.
-                </p>
-                <p>
-                  <strong className="text-[#1F2A8C]">2. Instant Chilling:</strong>{" "}
-                  The raw milk is immediately chilled to 4°C to preserve natural
-                  nutrients and freshness without boiling or preservatives.
-                </p>
-                <p>
-                  <strong className="text-[#1F2A8C]">3. Before 7:30 AM Delivery:</strong>{" "}
-                  Sealed in sanitized bottles and delivered straight to your
-                  doorstep every morning.
-                </p>
               </div>
             </motion.div>
           </motion.div>

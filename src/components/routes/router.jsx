@@ -15,6 +15,7 @@ import Register from "../pages/Register";
 import Products from "../pages/Products";
 import ProductDetails from "../pages/ProductDetails";
 import About from "../about/About";
+import Contacts from "../contact/Contacts";
 
 export const router = createBrowserRouter([
   {
@@ -29,7 +30,8 @@ export const router = createBrowserRouter([
       { path: "register", element: <Register /> },
       { path: "products", element: <Products /> },
       { path: "products/:slug", element: <ProductDetails /> },
-      { path: "about", element: <About /> },      
+      { path: "about", element: <About /> }, 
+      { path: "contacts", element: <Contacts/> },     
     ],
   },
   {
