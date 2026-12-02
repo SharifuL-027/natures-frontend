@@ -16,6 +16,10 @@ import Products from "../pages/Products";
 import ProductDetails from "../pages/ProductDetails";
 import About from "../about/About";
 import Contacts from "../contact/Contacts";
+import Cart from "../pages/Cart";
+import Checkout from "../pages/Checkout";
+import OrderSuccess from "../pages/OrderSuccess";
+import TrackOrder from "../pages/TrackOrder";
 
 export const router = createBrowserRouter([
   {
@@ -31,7 +35,11 @@ export const router = createBrowserRouter([
       { path: "products", element: <Products /> },
       { path: "products/:slug", element: <ProductDetails /> },
       { path: "about", element: <About /> }, 
-      { path: "contacts", element: <Contacts/> },     
+      { path: "contacts", element: <Contacts/> },
+      { path: "cart", element: <Cart /> },
+      { path: "checkout", element: <Checkout /> },
+      { path: "order-success", element: <OrderSuccess /> },
+      { path: "track-order", element: <TrackOrder /> },     
     ],
   },
   {

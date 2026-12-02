@@ -72,22 +72,28 @@ const fetchPopular = async () => {
 const PopularProducts = () => {
   const [activeTab, setActiveTab] = useState("All Products");
 
-  const { data, isPending } = useQuery({ queryKey: ["popular-products"], queryFn: fetchPopular });
+  const { data, isPending } = useQuery({
+    queryKey: ["popular-products"],
+    queryFn: fetchPopular,
+  });
 
-  // Real products when there are any, otherwise 4 dummy products
+  // Real products when there are any, otherwise dummy products
   const displayProducts = data && data.length > 0 ? data : fallbackProducts;
 
   // Tabs appear only when the shop sells both subscription and normal products
   const hasTabs =
-    displayProducts.some((p) => p.isSubscribable) && displayProducts.some((p) => !p.isSubscribable);
+    displayProducts.some((p) => p.isSubscribable) &&
+    displayProducts.some((p) => !p.isSubscribable);
   const tabs = hasTabs ? ["All Products", "Subscription"] : [];
 
   const filteredProducts = useMemo(() => {
     const list =
-      activeTab === "Subscription" && hasTabs ? displayProducts.filter((p) => p.isSubscribable) : displayProducts;
+      activeTab === "Subscription" && hasTabs
+        ? displayProducts.filter((p) => p.isSubscribable)
+        : displayProducts;
 
-    // The home page shows at most 4 products
-    return list.slice(0, 4);
+    // এক সারিতে ৩টি বড় কার্ড দেখানোর জন্য সর্বোচ্চ ৩টি (অথবা ২ সারিতে ৬টি চাইলে slice(0, 6)) প্রোডাক্ট নেওয়া হয়েছে
+    return list.slice(0, 3);
   }, [activeTab, displayProducts, hasTabs]);
 
   return (
@@ -134,30 +140,34 @@ const PopularProducts = () => {
           </div>
         )}
 
-        {/* ================= 4-COLUMN GRID WITH YOUR ProductCard ================= */}
+        {/* ================= 3-COLUMN LARGE PRODUCT CARDS GRID ================= */}
         <motion.div
           layout
-          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 lg:gap-8"
+          className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10"
         >
           {isPending &&
-            [0, 1, 2, 3].map((i) => (
-              <div key={`skeleton-${i}`} className="h-80 animate-pulse rounded-2xl bg-emerald-50" />
+            [0, 1, 2].map((i) => (
+              <div
+                key={`skeleton-${i}`}
+                className="aspect-square w-full animate-pulse rounded-3xl bg-emerald-50"
+              />
             ))}
 
           <AnimatePresence mode="popLayout">
-            {!isPending && filteredProducts.map((product) => (
-              <motion.div
-                layout
-                key={product._id || product.id || product.slug}
-                initial={{ opacity: 0, scale: 0.94, y: 18 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full"
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
+            {!isPending &&
+              filteredProducts.map((product) => (
+                <motion.div
+                  layout
+                  key={product._id || product.id || product.slug}
+                  initial={{ opacity: 0, scale: 0.94, y: 18 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full"
+                >
+                  <ProductCard product={product} />
+                </motion.div>
+              ))}
           </AnimatePresence>
         </motion.div>
 
