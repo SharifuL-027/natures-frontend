@@ -1,8 +1,8 @@
-    
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Mail, MapPin, Phone, Search, User, ShoppingBag, ChevronRight, Menu, X } from "lucide-react";
-import { useAuth } from "../../store/authStore"; // adjust the path if your Navbar lives elsewhere
+import { useAuth } from "../../store/authStore";
+import { useCart, selectCartCount } from "../../store/cartStore";
 
 const socials = [
   {
@@ -48,7 +48,9 @@ const navItems = [
   { name: "Contacts", path: "/contacts", hasChevron: false },
 ];
 
-const Navbar = ({ cartCount = 0 }) => {
+const Navbar = () => {
+  // Real cart count from the browser cart
+  const cartCount = useCart(selectCartCount);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
