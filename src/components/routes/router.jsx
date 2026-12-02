@@ -7,6 +7,11 @@ import AdminRoute from "./AdminRoute";
 import AdminLayout from "../layouts/AdminLayout";
 import ProductFormPage from "../admin/ProductFormPage";
 import ProductsPage from "../admin/ProductsPage";
+import OrdersPage from "../admin/OrdersPage";
+import DeliveriesPage from "../admin/DeliveriesPage";
+import SubscriptionsPage from "../admin/SubscriptionsPage";
+import InvoicesPage from "../admin/InvoicesPage";
+
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -32,6 +37,10 @@ export const router = createBrowserRouter([
         { path: "products/new", element: <ProductFormPage /> },
         { path: "products/:id/edit", element: <ProductFormPage /> },
         { path: "zones", element: <ZonesPage /> },
+        { path: "orders", element: <OrdersPage /> },
+        { path: "subscriptions", element: <SubscriptionsPage /> },
+        { path: "deliveries", element: <DeliveriesPage /> },
+        { path: "invoices", element: <InvoicesPage /> },
       ],
     },
   ],
