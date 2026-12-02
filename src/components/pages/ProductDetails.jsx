@@ -1,21 +1,20 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { catalogApi, cartApi } from "../../api/endpoints";
+import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { catalogApi } from "../../api/endpoints";
 import { getErrorMessage } from "../../api/axios";
-import { useAuth } from "../../store/authStore";
+import { useCart } from "../../store/cartStore";
 import { formatPrice } from "../shared/ProductCard";
 
 const ProductDetails = () => {
   const { slug } = useParams();
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const { user } = useAuth();
+  const addItem = useCart((s) => s.add);
 
   const [variantId, setVariantId] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [imageIndex, setImageIndex] = useState(0);
   const [added, setAdded] = useState(false);
+  const inCart = useCart((s) => s.items.find((i) => i.variantId === variantId)?.quantity || 0);
 
   const { data, isPending, error } = useQuery({
     queryKey: ["product", slug],
@@ -35,22 +34,10 @@ const ProductDetails = () => {
 
   const variant = product?.variants.find((v) => v._id === variantId);
 
-  const addToCart = useMutation({
-    mutationFn: () => cartApi.add(product._id, variant._id, quantity),
-    onSuccess: () => {
-      setAdded(true);
-      queryClient.invalidateQueries({ queryKey: ["cart"] });
-    },
-  });
-
+  // The cart lives in the browser, so guests can add products without logging in
   const onAdd = () => {
-    // The cart belongs to a logged-in user: send guests to login and bring them back here
-    if (!user) {
-      navigate("/login", { state: { from: `/products/${slug}` } });
-      return;
-    }
-    setAdded(false);
-    addToCart.mutate();
+    addItem(product._id, variant._id, quantity);
+    setAdded(true);
   };
 
   if (isPending) return <p className="py-20 text-center text-slate-500">Loading...</p>;
@@ -68,6 +55,7 @@ const ProductDetails = () => {
   }
 
   const maxQty = variant ? Math.max(Math.min(variant.stock, 20), 0) : 0;
+  const canAddMore = variant ? inCart + quantity <= maxQty : false;
   const outOfStock = !variant || variant.stock <= 0;
   const hasDiscount = variant?.compareAtPrice > variant?.price;
   const subscriberPrice =
@@ -174,10 +162,10 @@ const ProductDetails = () => {
             <button
               type="button"
               onClick={onAdd}
-              disabled={outOfStock || addToCart.isPending}
+              disabled={outOfStock || !canAddMore}
               className="h-11 rounded-lg bg-[#48AD3E] px-8 font-bold text-white transition hover:bg-[#3d9634] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {outOfStock ? "Out of stock" : addToCart.isPending ? "Adding..." : "Add to cart"}
+              {outOfStock ? "Out of stock" : "Add to cart"}
             </button>
           </div>
 
@@ -185,8 +173,8 @@ const ProductDetails = () => {
             <p className="mt-2 text-sm font-medium text-amber-600">Only {variant.stock} left</p>
           )}
 
-          {addToCart.error && (
-            <p role="alert" className="mt-3 text-sm text-red-600">{getErrorMessage(addToCart.error)}</p>
+          {!outOfStock && !canAddMore && (
+            <p className="mt-3 text-sm text-amber-700">You already have the maximum available in your cart.</p>
           )}
           {added && (
             <p className="mt-3 text-sm font-medium text-green-700">
