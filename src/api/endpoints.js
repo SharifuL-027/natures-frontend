@@ -33,6 +33,9 @@ export const zoneApi = {
 };
 
 export const cartApi = {
+  // The cart itself lives in the browser (store/cartStore.js). This returns live prices and stock for it.
+  // items: [{ productId, variantId, quantity }]  (no login needed)
+  preview: (items) => data(api.post("/cart/preview", { items })),
   get: () => data(api.get("/cart")),
   add: (productId, variantId, quantity = 1) =>
     data(api.post("/cart/items", { productId, variantId, quantity })),
@@ -42,6 +45,11 @@ export const cartApi = {
 };
 
 export const orderApi = {
+  // body: { items: [{ productId, variantId, quantity }], shipping: { fullName, phone, zoneId, area?, addressLine, landmark? }, note? }
+  // Works for guests too. A logged-in user's order is linked to the account.
+  checkout: (body) => data(api.post("/orders/checkout", body)),
+  // Guests track an order with order number + the phone number used at checkout
+  track: (orderNumber, phone) => data(api.post("/orders/track", { orderNumber, phone })),
   create: (addressId, extra = {}) => data(api.post("/orders", { addressId, ...extra })), // { note, preferredDeliveryDate }
   mine: (params) => data(api.get("/orders/my", { params })),
   get: (id) => data(api.get(`/orders/${id}`)),
