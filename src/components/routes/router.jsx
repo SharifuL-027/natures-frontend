@@ -14,6 +14,7 @@ import InvoicesPage from "../admin/InvoicesPage";
 import Register from "../pages/Register";
 import Products from "../pages/Products";
 import ProductDetails from "../pages/ProductDetails";
+import About from "../about/About";
 
 export const router = createBrowserRouter([
   {
@@ -26,9 +27,9 @@ export const router = createBrowserRouter([
       },
       { path: "login", element: <Login /> },
       { path: "register", element: <Register /> },
-{ path: "products", element: <Products /> },
-{ path: "products/:slug", element: <ProductDetails /> },
-      
+      { path: "products", element: <Products /> },
+      { path: "products/:slug", element: <ProductDetails /> },
+      { path: "about", element: <About /> },      
     ],
   },
   {
