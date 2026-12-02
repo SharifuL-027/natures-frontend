@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { orderApi } from "../../api/endpoints";
 import { getErrorMessage, getFieldErrors } from "../../api/axios";
-import { formatDateTime, formatPrice, label } from "../../utils/format";
+import { formatDateTime, formatPrice, label } from "../../utils/Format";
 
 const inputClass =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-800 outline-none transition focus:border-[#48AD3E] focus:ring-2 focus:ring-[#48AD3E]/20";
