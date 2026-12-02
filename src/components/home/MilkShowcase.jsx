@@ -5,7 +5,7 @@ import { Leaf } from "lucide-react";
 
 // 👉 আপনার দুধের বোতলের ব্যাকগ্রাউন্ড-রিমুভ করা PNG ছবিটি এখানে বসান:
 // import bottlePng from "../../assets/milk-bottle.png";
-const milkBottleImage = ""; // যেমন: bottlePng অথবা "https://your-cloudinary-url.png"
+const milkBottleImage = "https://res.cloudinary.com/kpuio2i4/image/upload/v1796103627/Nature_s_Dairy_bottle_1L_ql7ycv.png"; // যেমন: bottlePng অথবা "https://your-cloudinary-url.png"
 
 // বামপাশের ইন্টারঅ্যাক্টিভ মিল্ক ফ্যাট / পুষ্টিগুণ অপশন
 const fatOptions = [
@@ -218,42 +218,12 @@ const MilkShowcase = () => {
               on high quality milk
             </h2>
 
-            <p className="mt-5 text-sm sm:text-[15px] text-slate-600 dm-medium leading-relaxed max-w-md">
+            <p className="mt-5 md:text-[18px] text-[15px] text-slate-700 dm-medium leading-relaxed max-w-md">
               Every bottle of Nature&apos;s Dairy cow milk is collected fresh at
               dawn, hygienically sealed in food-grade glass bottles, and
               delivered pure to your home.
             </p>
 
-            {/* 5 Circular Fat Content Badges (0.5%, 1.5%, 2.5%, 3.5%, 6%) */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              {fatOptions.map((item) => {
-                const isActive = selectedFat.percent === item.percent;
-                return (
-                  <button
-                    key={item.percent}
-                    type="button"
-                    onClick={() => setSelectedFat(item)}
-                    className={`w-12 h-12 rounded-full text-xs sm:text-[13px] font-extrabold flex items-center justify-center transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? "bg-[#48AD3E] text-white shadow-md scale-105"
-                        : "bg-white text-[#1F2A8C] hover:bg-[#48AD3E]/15 shadow-2xs"
-                    }`}
-                  >
-                    {item.percent}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Dynamic Note for Selected Percentage */}
-            <div className="mt-4 min-h-11.5 max-w-md">
-              <p className="text-xs sm:text-sm font-bold text-[#1F2A8C]">
-                {selectedFat.label} ({selectedFat.percent} Natural Fat)
-              </p>
-              <p className="text-xs sm:text-[13px] text-slate-500 mt-1 leading-relaxed">
-                {selectedFat.note}
-              </p>
-            </div>
 
             {/* Environmentally Friendly Sub-block */}
             <div className="mt-8 pt-6 border-t border-[#1F2A8C]/10 max-w-md">
@@ -261,8 +231,8 @@ const MilkShowcase = () => {
                 <span className="w-7 h-7 rounded-full bg-[#48AD3E]/15 flex items-center justify-center text-[#48AD3E]">
                   <Leaf className="w-4 h-4 fill-[#48AD3E]" />
                 </span>
-                <h3 className="text-lg sm:text-xl outfit-bold text-[#1F2A8C]">
-                  Environmentally{" "}
+                <h3 className="text-xl  outfit-bold text-[#1F2A8C]">
+                  Environmental{" "}
                   <span className="text-[#48AD3E]">friendly</span>
                 </h3>
               </div>
@@ -365,21 +335,13 @@ const MilkShowcase = () => {
                 transition={{ type: "spring", stiffness: 260, damping: 18 }}
                 src={milkBottleImage}
                 alt="Nature's Dairy Pure Cow Milk Bottle"
-                className="relative z-10 w-60 sm:w-68 lg:w-76 h-auto object-contain drop-shadow-[0_22px_28px_rgba(31,42,140,0.18)]"
+                className="relative z-10 w-40 md:w-50 h-auto object-contain drop-shadow-[0_22px_28px_rgba(31,42,140,0.18)]"
               />
             ) : (
               <div className="relative z-10 w-60 sm:w-68 lg:w-72 h-102.5 rounded-3xl border-2 border-dashed border-[#48AD3E]/50 bg-white/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center shadow-lg">
-                <span className="px-3.5 py-1 rounded-full bg-[#48AD3E]/15 text-[#48AD3E] text-xs font-bold">
-                  Milk Bottle PNG
-                </span>
-                <p className="mt-3 text-base font-bold text-[#1F2A8C]">
-                  আপনার দুধের বোতলের PNG ছবিটি এখানে বসবে
-                </p>
-                <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-                  <code>MilkShowcase.jsx</code>-এর ওপরে{" "}
-                  <code>milkBottleImage</code> ভ্যারিয়েবলে আপনার ছবির লিংক বা
-                  ইম্পোর্ট দিয়ে দিন।
-                </p>
+                
+               
+                
               </div>
             )}
           </motion.div>
@@ -409,12 +371,12 @@ const MilkShowcase = () => {
 
                   {/* Text Content */}
                   <div className="text-left">
-                    <h3 className="text-lg sm:text-[19px] outfit-bold text-[#1F2A8C] leading-snug group-hover:text-[#48AD3E] transition-colors">
+                    <h3 className="text-lg md:text-[29px] outfit-bold text-[#1F2A8C] leading-snug group-hover:text-[#48AD3E] transition-colors">
                       {item.titleLine1}
                       <br />
                       {item.titleLine2}
                     </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-500 dm-medium leading-relaxed max-w-xs">
+                    <p className="mt-2 text-[14px] md:text-[16px] text-slate-600 dm-medium leading-relaxed max-w-xs">
                       {item.description}
                     </p>
                   </div>

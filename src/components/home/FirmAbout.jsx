@@ -279,10 +279,10 @@ const FirmAbout = () => {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 src={farmImage}
                 alt="Nature's Dairy Farm Livestock"
-                className="relative z-10 w-full max-w-[420px] sm:max-w-[460px] h-auto object-contain drop-shadow-xl"
+                className="relative z-10 w-full max-w-105 sm:max-w-115 h-auto object-contain drop-shadow-xl"
               />
             ) : (
-              <div className="relative z-10 w-full max-w-[420px] h-[340px] rounded-2xl border-2 border-dashed border-[#48AD3E]/40 bg-white/60 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
+              <div className="relative z-10 w-full max-w-105 h-85 rounded-2xl border-2 border-dashed border-[#48AD3E]/40 bg-white/60 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
                 <span className="px-3 py-1 rounded-full bg-[#48AD3E]/15 text-[#48AD3E] text-xs font-bold">
                   Image Placeholder
                 </span>

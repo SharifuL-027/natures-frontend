@@ -72,7 +72,7 @@ const SubscriptionBanner = () => {
         className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-[#48AD3E]/5 blur-3xl pointer-events-none"
       />
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="relative z-10 max-w-360 mx-auto px-4 sm:px-6 lg:px-10">
         {/* ================= SECTION HEADER ================= */}
         <motion.div
           initial={{ opacity: 0, y: 26 }}
@@ -81,10 +81,6 @@ const SubscriptionBanner = () => {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-2xl mx-auto"
         >
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#48AD3E]/10 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#48AD3E]">
-            <Sparkles className="w-3.5 h-3.5" />
-            Hassle-Free Morning Routine
-          </span>
 
           <h2 className="mt-3.5 text-3xl sm:text-4xl lg:text-[44px] outfit-bold text-[#1F2A8C] leading-[1.18] tracking-tight">
             Pure Cow Milk on a

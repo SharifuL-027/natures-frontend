@@ -13,7 +13,7 @@ const Footer = () => {
   return (
     <footer className="relative w-full bg-[#1F2A8C] text-white pt-16 sm:pt-20 overflow-hidden">
       {/* Subtle Top Border Accent */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#1F2A8C] via-[#48AD3E] to-[#1F2A8C]" />
+      <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-[#1F2A8C] via-[#48AD3E] to-[#1F2A8C]" />
 
       {/* ================= MAIN CENTERED CONTENT ================= */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
@@ -172,7 +172,7 @@ const Footer = () => {
             viewBox="0 0 1440 120"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-[90px] sm:h-[115px]"
+            className="w-full h-22.5 sm:h-28.75"
             preserveAspectRatio="none"
           >
             <path
