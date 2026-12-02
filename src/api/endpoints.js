@@ -1,6 +1,6 @@
 import api from "./axios";
 
-// Shob function response er data (JSON body) return kore
+// Every function returns the response body (JSON)
 const data = (promise) => promise.then((res) => res.data);
 
 export const authApi = {
@@ -22,8 +22,7 @@ export const userApi = {
 };
 
 export const catalogApi = {
-  categories: () => data(api.get("/categories")),
-  // params: { category: "milk", q, subscribable: true, featured: true, minPrice, maxPrice, sort, page, limit }
+  // params: { q, subscribable: true, featured: true, minPrice, maxPrice, sort, page, limit }
   products: (params) => data(api.get("/products", { params })),
   product: (slug) => data(api.get(`/products/${slug}`)),
 };
@@ -66,4 +65,4 @@ export const invoiceApi = {
   get: (id) => data(api.get(`/invoices/${id}`)),
 };
 
-// Admin API (product/order/invoice management) admin panel banate gele add hobe.
+// Admin APIs (products, orders, invoices) will be added when the admin panel is built.
