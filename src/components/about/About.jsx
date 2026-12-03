@@ -14,7 +14,7 @@ import {
 
 // 👉 আপনি চাইলে নিচের ছবিগুলোর জায়গায় আপনার নিজের ফার্ম ও গরুর ছবি বসাতে পারেন:
 const heroBannerImg =
-  "https\://res.cloudinary.com/kpuio2i4/image/upload/q_auto/f_auto/v1796289844/Gemini_Generated_Image_7k1g877k1g877k1g_sq6pm9.jpg";
+  "https://res.cloudinary.com/kpuio2i4/image/upload/q_auto/f_auto/v1796289844/Gemini_Generated_Image_7k1g877k1g877k1g_sq6pm9.jpg";
 const farmStoryImg =
   "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=1000&q=80";
 const parallaxCowsImg =

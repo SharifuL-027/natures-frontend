@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 const heroBannerImg =
-  "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=1920&q=80";
+  "https://res.cloudinary.com/kpuio2i4/image/upload/q_auto/f_auto/v1796289844/Gemini_Generated_Image_7k1g877k1g877k1g_sq6pm9.jpg";
 
 const contactDetails = [
   {
@@ -72,16 +72,11 @@ const Contacts = () => {
 
   return (
     <div className="w-full bg-white overflow-hidden">
-      {/* ================= 1. TOP PAGE BANNER WITH BOTTOM WAVE ================= */}
-      <section className="relative w-full h-75 sm:h-90 lg:h-100 flex items-center justify-center overflow-hidden bg-[#1F2A8C]">
-        <motion.img
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.4, ease: "easeOut" }}
-          src={heroBannerImg}
-          alt="Contact Nature's Dairy"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+      {/* ================= 1. TOP PAGE BANNER WITH BOTTOM WAVE & FIXED PARALLAX ================= */}
+      <section
+        style={{ backgroundImage: `url(${heroBannerImg})` }}
+        className="relative w-full h-[320px] sm:h-[380px] lg:h-[430px] flex items-center justify-center bg-cover bg-center bg-no-repeat md:bg-fixed overflow-hidden bg-[#1F2A8C]"
+      >
         <div className="absolute inset-0 bg-[#101854]/65" />
 
         {/* Center Title & Breadcrumb */}
@@ -204,7 +199,7 @@ const Contacts = () => {
             <h2 className="mt-1.5 text-4xl lg:text-[42px] outfit-bold text-[#1F2A8C] tracking-normal">
               Send Message
             </h2>
-            <p className="mt-2.5 text-md md:text-[17px]  text-slate-700 dm-medium">
+            <p className="mt-2.5 text-md md:text-[17px] text-slate-700 dm-medium">
               Have questions about our daily pure cow milk subscription or farm
               delivery? Write to us anytime.
             </p>
