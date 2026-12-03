@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { orderApi, userApi, zoneApi } from "../../api/endpoints";
+import { orderApi, settingsApi } from "../../api/endpoints";
 import { getErrorMessage, getFieldErrors } from "../../api/axios";
 import { useAuth } from "../../store/authStore";
 import { useCart } from "../../store/cartStore";
@@ -11,7 +11,7 @@ import { formatPrice } from "../../utils/Format";
 const inputClass =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-800 outline-none transition focus:border-[#48AD3E] focus:ring-2 focus:ring-[#48AD3E]/20";
 
-const emptyForm = { fullName: "", phone: "", zoneId: "", area: "", addressLine: "", landmark: "", note: "" };
+const emptyForm = { fullName: "", phone: "", district: "", area: "", addressLine: "", landmark: "", note: "" };
 
 const Checkout = () => {
   const navigate = useNavigate();
@@ -20,35 +20,18 @@ const Checkout = () => {
   const { items, cart, isPending, isFetching, error: cartError } = useCartView();
 
   const [form, setForm] = useState(emptyForm);
-  const [savedId, setSavedId] = useState("");
+  const [formError, setFormError] = useState("");
 
-  const zones = useQuery({ queryKey: ["zones"], queryFn: zoneApi.list });
-  const saved = useQuery({ queryKey: ["addresses"], queryFn: userApi.addresses, enabled: Boolean(user) });
-  const addresses = saved.data?.addresses || [];
+  // District list and delivery charges. Normal orders are delivered all over Bangladesh.
+  const settings = useQuery({ queryKey: ["shipping-settings"], queryFn: settingsApi.shipping });
+  const districts = settings.data?.districts || [];
+  const shipping = settings.data?.shipping;
 
-  const fillFrom = (a) =>
-    setForm((f) => ({
-      ...f,
-      fullName: a.fullName || "",
-      phone: a.phone || "",
-      zoneId: a.zone?._id || a.zone || "",
-      area: a.area || "",
-      addressLine: a.addressLine || "",
-      landmark: a.landmark || "",
-    }));
-
-  // Logged-in user: start with the default saved address, or at least their name and phone
+  // Logged-in user: start with their name and phone
   useEffect(() => {
     if (!user) return;
-    const def = addresses.find((a) => a.isDefault) || addresses[0];
-    if (def) {
-      setSavedId(def._id);
-      fillFrom(def);
-    } else {
-      setForm((f) => ({ ...f, fullName: f.fullName || user.name || "", phone: f.phone || user.phone || "" }));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?._id, saved.data]);
+    setForm((f) => ({ ...f, fullName: f.fullName || user.name || "", phone: f.phone || user.phone || "" }));
+  }, [user]);
 
   const place = useMutation({
     mutationFn: () =>
@@ -57,8 +40,8 @@ const Checkout = () => {
         shipping: {
           fullName: form.fullName.trim(),
           phone: form.phone.trim(),
-          zoneId: form.zoneId,
-          ...(form.area.trim() && { area: form.area.trim() }),
+          district: form.district,
+          area: form.area.trim(),
           addressLine: form.addressLine.trim(),
           ...(form.landmark.trim() && { landmark: form.landmark.trim() }),
         },
@@ -73,10 +56,11 @@ const Checkout = () => {
 
   if (items.length === 0 && !place.isSuccess) return <Navigate to="/cart" replace />;
 
-  const zone = (zones.data?.zones || []).find((z) => z._id === form.zoneId);
   const subtotal = cart?.subtotal || 0;
-  const free = zone && zone.freeDeliveryAbove > 0 && subtotal >= zone.freeDeliveryAbove;
-  const delivery = zone ? (free ? 0 : zone.deliveryCharge) : null;
+  // Same rule as the server (the server decides the real charge)
+  const free = shipping && shipping.freeDeliveryAbove > 0 && subtotal >= shipping.freeDeliveryAbove;
+  const delivery =
+    !shipping || !form.district ? null : free ? 0 : form.district === "Dhaka" ? shipping.insideDhakaCharge : shipping.outsideDhakaCharge;
   const total = subtotal + (delivery || 0);
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -85,6 +69,11 @@ const Checkout = () => {
 
   const onSubmit = (e) => {
     e.preventDefault();
+    if (!form.district) {
+      setFormError("Please select your district");
+      return;
+    }
+    setFormError("");
     place.mutate();
   };
 
@@ -107,6 +96,12 @@ const Checkout = () => {
         <div className="space-y-4 rounded-2xl border border-emerald-100 bg-white p-5 sm:p-6">
           <h2 className="font-bold text-[#1F2A8C]">Delivery details</h2>
 
+          {formError && (
+            <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+              {formError}
+            </div>
+          )}
+
           {place.error && (
             <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
               <p>{getErrorMessage(place.error)}</p>
@@ -117,29 +112,6 @@ const Checkout = () => {
                   ))}
                 </ul>
               )}
-            </div>
-          )}
-
-          {addresses.length > 0 && (
-            <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">Use a saved address</label>
-              <select
-                value={savedId}
-                onChange={(e) => {
-                  setSavedId(e.target.value);
-                  const a = addresses.find((x) => x._id === e.target.value);
-                  if (a) fillFrom(a);
-                  else setForm(emptyForm);
-                }}
-                className={inputClass}
-              >
-                {addresses.map((a) => (
-                  <option key={a._id} value={a._id}>
-                    {a.label} · {a.addressLine}
-                  </option>
-                ))}
-                <option value="">Enter a new address</option>
-              </select>
             </div>
           )}
 
@@ -167,21 +139,24 @@ const Checkout = () => {
             </div>
           </div>
 
-          <div>
-            <label htmlFor="zoneId" className="mb-1 block text-sm font-medium text-slate-700">Delivery area</label>
-            <select id="zoneId" name="zoneId" value={form.zoneId} onChange={onChange} className={inputClass} required>
-              <option value="">Select your area</option>
-              {(zones.data?.zones || []).map((z) => (
-                <option key={z._id} value={z._id}>
-                  {z.name}
-                  {z.city ? `, ${z.city}` : ""}
-                </option>
-              ))}
-            </select>
-            {zones.data && zones.data.zones.length === 0 && (
-              <p className="mt-1 text-xs text-red-600">We are not delivering anywhere yet. Please check back soon.</p>
-            )}
-            <Err name="shipping.zoneId" />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="district" className="mb-1 block text-sm font-medium text-slate-700">District</label>
+              <select id="district" name="district" value={form.district} onChange={onChange} className={inputClass} required>
+                <option value="">Select your district</option>
+                {districts.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+              <Err name="shipping.district" />
+            </div>
+            <div>
+              <label htmlFor="area" className="mb-1 block text-sm font-medium text-slate-700">Thana / area</label>
+              <input id="area" name="area" placeholder="e.g. Uttara" value={form.area} onChange={onChange} className={inputClass} required />
+              <Err name="shipping.area" />
+            </div>
           </div>
 
           <div>
@@ -190,7 +165,7 @@ const Checkout = () => {
               id="addressLine"
               name="addressLine"
               rows={2}
-              placeholder="House, road, block"
+              placeholder="House, road, block, village"
               value={form.addressLine}
               onChange={onChange}
               className={inputClass}
@@ -215,7 +190,7 @@ const Checkout = () => {
           </div>
 
           <div className="rounded-lg bg-emerald-50 p-3 text-sm text-slate-700">
-            <b>Payment:</b> Cash on delivery. You pay when the order arrives.
+            <b>Payment:</b> Cash on delivery. You pay when the order arrives. We deliver all over Bangladesh.
           </div>
         </div>
 
@@ -245,10 +220,10 @@ const Checkout = () => {
             </div>
             <div className="flex justify-between">
               <span className="text-slate-600">Delivery</span>
-              <span>{delivery === null ? "Select area" : free ? "Free" : formatPrice(delivery)}</span>
+              <span>{delivery === null ? "Select district" : free ? "Free" : formatPrice(delivery)}</span>
             </div>
-            {zone && !free && zone.freeDeliveryAbove > 0 && (
-              <p className="text-xs text-slate-500">Free delivery above {formatPrice(zone.freeDeliveryAbove)}</p>
+            {shipping && !free && shipping.freeDeliveryAbove > 0 && (
+              <p className="text-xs text-slate-500">Free delivery above {formatPrice(shipping.freeDeliveryAbove)}</p>
             )}
             <div className="flex justify-between border-t pt-2 text-base font-bold text-[#1F2A8C]">
               <span>Total</span>

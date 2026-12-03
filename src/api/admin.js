@@ -52,3 +52,8 @@ export const adminInvoiceApi = {
   // body: { month? }. No month = next month
   generate: (body) => data(api.post("/invoices/admin/generate", body)),
 };
+
+export const adminSettingsApi = {
+  // body: { insideDhakaCharge, outsideDhakaCharge, freeDeliveryAbove }
+  updateShipping: (body) => data(api.put("/settings/shipping", body)),
+};

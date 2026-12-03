@@ -27,6 +27,12 @@ export const catalogApi = {
   product: (slug) => data(api.get(`/products/${slug}`)),
 };
 
+export const settingsApi = {
+  // { shipping: { insideDhakaCharge, outsideDhakaCharge, freeDeliveryAbove }, districts: [...] }
+  shipping: () => data(api.get("/settings/shipping")),
+};
+
+// Zones are for the milk subscription only. Normal orders go all over Bangladesh (see settingsApi).
 export const zoneApi = {
   list: () => data(api.get("/zones")),
   check: (area) => data(api.get("/zones/check", { params: { area } })),
@@ -45,7 +51,7 @@ export const cartApi = {
 };
 
 export const orderApi = {
-  // body: { items: [{ productId, variantId, quantity }], shipping: { fullName, phone, zoneId, area?, addressLine, landmark? }, note? }
+  // body: { items: [{ productId, variantId, quantity }], shipping: { fullName, phone, district, area, addressLine, landmark? }, note? }
   // Works for guests too. A logged-in user's order is linked to the account.
   checkout: (body) => data(api.post("/orders/checkout", body)),
   // Guests track an order with order number + the phone number used at checkout
