@@ -8,7 +8,8 @@ const links = [
   { to: "/admin/subscriptions", label: "Subscriptions" },
   { to: "/admin/invoices", label: "Invoices" },
   { to: "/admin/products", label: "Products" },
-  { to: "/admin/zones", label: "Delivery zones" },
+  { to: "/admin/zones", label: "Subscription zones" },
+  { to: "/admin/settings", label: "Delivery charges" },
 ];
 
 const linkClass = ({ isActive }) =>

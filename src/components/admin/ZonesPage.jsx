@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { adminZoneApi } from "../../api/admin";
-import { Badge, ErrorBox, Field, Modal, inputClass } from "../admin/adminUi";
+import { adminZoneApi } from "../../../api/admin";
+import { Badge, ErrorBox, Field, Modal, inputClass } from "../../admin/adminUi";
 
 const SLOT_DEFAULTS = {
   morning: { enabled: true, window: "6:00 AM - 8:00 AM", cutoffTime: "22:00" },
@@ -12,8 +12,6 @@ const emptyForm = {
   name: "",
   city: "Dhaka",
   areas: "",
-  deliveryCharge: "0",
-  freeDeliveryAbove: "0",
   subscriptionDeliveryCharge: "0",
   slots: { morning: { ...SLOT_DEFAULTS.morning }, evening: { ...SLOT_DEFAULTS.evening } },
   isActive: true,
@@ -29,8 +27,6 @@ const toForm = (z) => ({
   name: z.name,
   city: z.city || "",
   areas: (z.areas || []).join("\n"),
-  deliveryCharge: String(z.deliveryCharge ?? 0),
-  freeDeliveryAbove: String(z.freeDeliveryAbove ?? 0),
   subscriptionDeliveryCharge: String(z.subscriptionDeliveryCharge ?? 0),
   slots: { morning: slotToForm(z.slots?.morning, "morning"), evening: slotToForm(z.slots?.evening, "evening") },
   isActive: z.isActive !== false,
@@ -46,8 +42,6 @@ const toPayload = (f) => ({
   name: f.name.trim(),
   ...(f.city.trim() && { city: f.city.trim() }),
   areas: f.areas.split(/[\n,]/).map((a) => a.trim()).filter(Boolean),
-  deliveryCharge: Number(f.deliveryCharge || 0),
-  freeDeliveryAbove: Number(f.freeDeliveryAbove || 0),
   subscriptionDeliveryCharge: Number(f.subscriptionDeliveryCharge || 0),
   slots: { morning: slotPayload(f.slots.morning), evening: slotPayload(f.slots.evening) },
   isActive: f.isActive,
@@ -112,17 +106,9 @@ const ZoneForm = ({ zone, onClose }) => {
           <textarea name="areas" value={form.areas} onChange={onText} rows={3} className={inputClass} />
         </Field>
 
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Delivery charge (৳)" hint="Normal orders">
-            <input type="number" min="0" name="deliveryCharge" value={form.deliveryCharge} onChange={onText} className={inputClass} />
-          </Field>
-          <Field label="Free delivery above (৳)" hint="0 = never free">
-            <input type="number" min="0" name="freeDeliveryAbove" value={form.freeDeliveryAbove} onChange={onText} className={inputClass} />
-          </Field>
-          <Field label="Subscription charge (৳)" hint="Per delivery, 0 = free">
-            <input type="number" min="0" name="subscriptionDeliveryCharge" value={form.subscriptionDeliveryCharge} onChange={onText} className={inputClass} />
-          </Field>
-        </div>
+        <Field label="Delivery charge per delivery (৳)" hint="Charged on each milk delivery. 0 = free" className="max-w-xs">
+          <input type="number" min="0" name="subscriptionDeliveryCharge" value={form.subscriptionDeliveryCharge} onChange={onText} className={inputClass} />
+        </Field>
 
         <SlotFields title="Morning" value={form.slots.morning} onChange={(p) => setSlot("morning", p)} />
         <SlotFields title="Evening" value={form.slots.evening} onChange={(p) => setSlot("evening", p)} />
@@ -178,7 +164,7 @@ const ZonesPage = () => {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Delivery zones</h1>
+        <h1 className="text-2xl font-bold">Subscription zones</h1>
         <button
           type="button"
           onClick={() => setEditing({})}
@@ -189,20 +175,18 @@ const ZonesPage = () => {
       </div>
 
       <p className="text-sm text-slate-500">
-        Customers pick a zone when they add an address. A zone with addresses or subscriptions cannot be deleted: switch it
-        off instead.
+        Milk subscriptions are delivered only in these zones. Normal products go all over Bangladesh (see Delivery
+        charges). A zone with addresses or subscriptions cannot be deleted: switch it off instead.
       </p>
 
       <ErrorBox error={error || remove.error} />
 
       <div className="overflow-x-auto rounded-xl border bg-white">
-        <table className="w-full min-w-[720px] text-left text-sm">
+        <table className="w-full min-w-[600px] text-left text-sm">
           <thead className="border-b bg-slate-50 text-xs uppercase text-slate-500">
             <tr>
               <th className="px-4 py-3">Zone</th>
-              <th className="px-4 py-3">Delivery charge</th>
-              <th className="px-4 py-3">Free above</th>
-              <th className="px-4 py-3">Subscription</th>
+              <th className="px-4 py-3">Charge per delivery</th>
               <th className="px-4 py-3">Slots</th>
               <th className="px-4 py-3">Status</th>
               <th className="px-4 py-3 text-right">Actions</th>
@@ -211,14 +195,14 @@ const ZonesPage = () => {
           <tbody>
             {isPending && (
               <tr>
-                <td colSpan="7" className="px-4 py-8 text-center text-slate-500">
+                <td colSpan="5" className="px-4 py-8 text-center text-slate-500">
                   Loading...
                 </td>
               </tr>
             )}
             {!isPending && !zones.length && (
               <tr>
-                <td colSpan="7" className="px-4 py-8 text-center text-slate-500">
+                <td colSpan="5" className="px-4 py-8 text-center text-slate-500">
                   No zones yet. Add your first delivery area.
                 </td>
               </tr>
@@ -229,9 +213,7 @@ const ZonesPage = () => {
                   <p className="font-medium">{z.name}</p>
                   <p className="text-xs text-slate-500">{z.city}</p>
                 </td>
-                <td className="px-4 py-3">৳{z.deliveryCharge}</td>
-                <td className="px-4 py-3">{z.freeDeliveryAbove > 0 ? `৳${z.freeDeliveryAbove}` : "-"}</td>
-                <td className="px-4 py-3">{z.subscriptionDeliveryCharge > 0 ? `৳${z.subscriptionDeliveryCharge} / delivery` : "Free"}</td>
+                <td className="px-4 py-3">{z.subscriptionDeliveryCharge > 0 ? `৳${z.subscriptionDeliveryCharge}` : "Free"}</td>
                 <td className="px-4 py-3">{slotSummary(z.slots)}</td>
                 <td className="px-4 py-3">
                   <Badge tone={z.isActive ? "green" : "gray"}>{z.isActive ? "Active" : "Inactive"}</Badge>

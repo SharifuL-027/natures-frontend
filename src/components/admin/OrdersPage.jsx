@@ -47,7 +47,7 @@ const OrderModal = ({ order, onClose }) => {
             <p>{a.fullName}</p>
             <p>{a.phone}</p>
             <p className="text-slate-600">
-              {[a.addressLine, a.area, a.landmark].filter(Boolean).join(", ")}
+              {[a.addressLine, a.area, a.district, a.landmark].filter(Boolean).join(", ")}
             </p>
           </div>
           <div>
