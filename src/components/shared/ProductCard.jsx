@@ -18,14 +18,14 @@ const ProductCard = ({ product }) => {
     <motion.div
       whileHover={{ y: -7 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="aspect-square w-full"
+      className="h-full w-full"
     >
       <Link
         to={`/products/${product.slug}`}
         className="group h-full w-full bg-white rounded-3xl border border-slate-100 hover:border-[#48AD3E]/30 shadow-[0_8px_32px_rgba(0,0,0,0.035)] hover:shadow-[0_16px_38px_rgba(31,42,140,0.09)] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300"
       >
-        {/* ================= 1:1 SQUARE IMAGE CONTAINER (NOT ROUNDED) ================= */}
-        <div className="relative aspect-square w-full max-h-[66%] mx-auto overflow-hidden rounded-none bg-slate-50/60">
+        {/* ================= TRUE 1:1 SQUARE IMAGE (NOT ROUNDED) ================= */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-none bg-slate-50/60">
           {product.images?.[0]?.url ? (
             <img
               src={product.images[0].url}
@@ -34,7 +34,7 @@ const ProductCard = ({ product }) => {
               className="h-full w-full object-cover rounded-none transition-transform duration-500 ease-out group-hover:scale-108"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-sm font-medium text-slate-400">
+            <div className="flex h-full w-full items-center justify-center text-sm font-medium text-slate-400">
               No image
             </div>
           )}
@@ -55,7 +55,7 @@ const ProductCard = ({ product }) => {
         </div>
 
         {/* ================= BOTTOM INFO ROW ================= */}
-        <div className="mt-3 pt-1 flex items-end justify-between gap-2.5">
+        <div className="mt-4 pt-1 flex items-end justify-between gap-2.5">
           <div className="text-left min-w-0">
             <h3 className="line-clamp-1 text-sm sm:text-base font-bold text-[#1F2A8C] group-hover:text-[#48AD3E] transition-colors leading-snug">
               {product.name}
@@ -68,7 +68,7 @@ const ProductCard = ({ product }) => {
             </p>
 
             {/* Price Row */}
-            <div className="mt-1 flex items-baseline gap-1.5">
+            <div className="mt-1.5 flex items-baseline gap-1.5">
               {variants.length > 1 && (
                 <span className="text-[11px] font-medium text-slate-400">
                   From
