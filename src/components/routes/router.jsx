@@ -20,6 +20,7 @@ import Cart from "../pages/Cart";
 import Checkout from "../pages/Checkout";
 import OrderSuccess from "../pages/OrderSuccess";
 import TrackOrder from "../pages/TrackOrder";
+import SettingsPage from "../admin/SettingsPage";
 
 export const router = createBrowserRouter([
   {
@@ -39,7 +40,8 @@ export const router = createBrowserRouter([
       { path: "cart", element: <Cart /> },
       { path: "checkout", element: <Checkout /> },
       { path: "order-success", element: <OrderSuccess /> },
-      { path: "track-order", element: <TrackOrder /> },     
+      { path: "track-order", element: <TrackOrder /> }, 
+          
     ],
   },
   {
@@ -58,6 +60,7 @@ export const router = createBrowserRouter([
         { path: "subscriptions", element: <SubscriptionsPage /> },
         { path: "deliveries", element: <DeliveriesPage /> },
         { path: "invoices", element: <InvoicesPage /> },
+        { path: "settings", element: <SettingsPage /> },
       ],
     },
   ],

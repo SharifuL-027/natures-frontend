@@ -1,19 +1,20 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Check,
-  X,
   Leaf,
   Milk,
   ShieldCheck,
   PackageCheck,
   ChevronRight,
+  CalendarCheck,
+  Sunrise,
+  PauseCircle,
 } from "lucide-react";
 
-// 👉 আপনি চাইলে নিচের ছবিগুলোর জায়গায় আপনার নিজের ফার্ম ও গরুর ছবি বসাতে পারেন:
+// 👉 আপনি চাইলে নিচের ছবিগুলোর জায়গায় আপনার নিজের ফার্ম ও গরুর ছবি বসাতে পারেন:
 const heroBannerImg =
-  "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=1920&q=80";
+  "https\://res.cloudinary.com/kpuio2i4/image/upload/q_auto/f_auto/v1796289844/Gemini_Generated_Image_7k1g877k1g877k1g_sq6pm9.jpg";
 const farmStoryImg =
   "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=1000&q=80";
 const parallaxCowsImg =
@@ -86,44 +87,38 @@ const farmStats = [
   },
 ];
 
-const galleryPhotos = [
+const subscriptionHighlights = [
   {
     id: 1,
-    title: "Morning Glass Bottles",
-    src: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80",
+    Icon: CalendarCheck,
+    title: "Custom Delivery Schedule",
+    description:
+      "Choose daily, alternate days, or specific weekdays that fit your family's routine.",
   },
   {
     id: 2,
-    title: "Fresh Farm Milk",
-    src: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=800&q=80",
+    Icon: Sunrise,
+    title: "Fresh Morning Doorstep Drop",
+    description:
+      "Milked at dawn, chilled immediately, and delivered quietly to your doorstep every morning.",
   },
   {
     id: 3,
-    title: "Healthy Nutrition for Kids",
-    src: "https://images.unsplash.com/photo-1600788907416-456578634209?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 4,
-    title: "Our Pasture Cattle",
-    src: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80",
+    Icon: PauseCircle,
+    title: "Pause or Skip Anytime",
+    description:
+      "Going out of town? Pause or modify your upcoming deliveries effortlessly with full control.",
   },
 ];
 
 const About = () => {
-  const [selectedPhoto, setSelectedPhoto] = useState(null);
-
   return (
     <div className="w-full bg-white overflow-hidden">
-      {/* ================= 1. TOP PAGE BANNER WITH BOTTOM WAVE ================= */}
-      <section className="relative w-full h-[300px] sm:h-[360px] lg:h-[400px] flex items-center justify-center overflow-hidden bg-[#1F2A8C]">
-        <motion.img
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.4, ease: "easeOut" }}
-          src={heroBannerImg}
-          alt="About Nature's Dairy"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+      {/* ================= 1. TOP PAGE BANNER WITH BOTTOM WAVE & FIXED PARALLAX ================= */}
+      <section
+        style={{ backgroundImage: `url(${heroBannerImg})` }}
+        className="relative w-full h-[320px] sm:h-[380px] lg:h-[430px] flex items-center justify-center bg-cover bg-center bg-no-repeat md:bg-fixed overflow-hidden bg-[#1F2A8C]"
+      >
         <div className="absolute inset-0 bg-[#101854]/65" />
 
         {/* Center Title & Breadcrumb */}
@@ -287,7 +282,7 @@ const About = () => {
         </motion.div>
       </section>
 
-      {/* ================= 4. FARM STATS + PHOTO GALLERY ================= */}
+      {/* ================= 4. FARM STATS + MONTHLY SUBSCRIPTION SECTION ================= */}
       <section className="relative w-full py-20 sm:py-28 bg-gradient-to-b from-white via-[#F7F4EB]/55 to-[#F7F4EB]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           {/* 3-Column Visual Stats Row */}
@@ -331,110 +326,82 @@ const About = () => {
             ))}
           </div>
 
-          {/* Watch Our Photos Gallery Block */}
-          <div className="max-w-6xl mx-auto mt-24 sm:mt-28 text-center">
+          {/* ================= MONTHLY MILK SUBSCRIPTION BLOCK ================= */}
+          <div className="max-w-6xl mx-auto mt-24 sm:mt-28">
             <motion.div
-              initial={{ opacity: 0, y: 22 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-3xl bg-white border border-[#48AD3E]/20 shadow-[0_18px_50px_rgba(31,42,140,0.07)] p-7 sm:p-11 lg:p-14 text-center"
             >
-              <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#48AD3E]">
-                Gallery
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#48AD3E]/10 text-[#48AD3E] text-xs font-bold tracking-wider uppercase">
+                Hassle-Free Morning Routine
               </span>
-              <h2 className="mt-1.5 text-3xl sm:text-4xl lg:text-[42px] outfit-bold text-[#1F2A8C] tracking-tight">
-                Watch Our Photos
+
+              <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[42px] outfit-bold text-[#1F2A8C] leading-tight tracking-tight">
+                Fresh Cow Milk Delivered on Your Schedule
               </h2>
+
+              <p className="mt-3.5 max-w-2xl mx-auto text-sm sm:text-[15px] text-slate-600 dm-medium leading-relaxed">
+                Never worry about running out of pure milk again. With
+                Nature&apos;s Dairy monthly subscription, you enjoy exclusive
+                subscriber discounts, priority morning delivery, and complete
+                flexibility over your delivery days.
+              </p>
+
+              {/* 3 Subscription Benefit Cards */}
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                {subscriptionHighlights.map((item, idx) => {
+                  const { Icon } = item;
+                  return (
+                    <motion.div
+                      key={item.id}
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{
+                        duration: 0.55,
+                        delay: idx * 0.1,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      whileHover={{ y: -4 }}
+                      className="rounded-2xl bg-[#F7F4EB]/65 border border-[#48AD3E]/15 p-6 transition-all"
+                    >
+                      <div className="w-12 h-12 rounded-2xl bg-[#1F2A8C] text-white flex items-center justify-center shadow-sm">
+                        <Icon className="w-5 h-5 text-[#68D35E]" />
+                      </div>
+                      <h3 className="mt-4 text-base sm:text-lg outfit-bold text-[#1F2A8C]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dm-medium leading-relaxed">
+                        {item.description}
+                      </p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Bottom Center Signature Button */}
+              <div className="mt-11 flex justify-center">
+                <motion.div
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                >
+                  <Link
+                    to="/subscriptions"
+                    className="group relative inline-flex items-center justify-center overflow-hidden min-w-[230px] px-9 py-4 rounded-full bg-[#48AD3E] text-white text-sm font-bold shadow-lg shadow-[#48AD3E]/25 transition-colors duration-300"
+                  >
+                    <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 w-64 h-64 rounded-full bg-[#1F2A8C] scale-0 group-hover:scale-125 transition-transform duration-500 ease-out pointer-events-none" />
+                    <span className="relative z-10">Start Milk Subscription</span>
+                  </Link>
+                </motion.div>
+              </div>
             </motion.div>
-
-            {/* 4 Rounded Square Photos */}
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {galleryPhotos.map((photo, idx) => (
-                <motion.button
-                  key={photo.id}
-                  type="button"
-                  onClick={() => setSelectedPhoto(photo)}
-                  initial={{ opacity: 0, scale: 0.94, y: 20 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: idx * 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{ y: -6 }}
-                  className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border-4 border-white cursor-pointer"
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1F2A8C]/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                    <span className="text-white text-sm font-bold">
-                      {photo.title}
-                    </span>
-                  </div>
-                </motion.button>
-              ))}
-            </div>
-
-            {/* Bottom Center Signature Button */}
-            <div className="mt-12 flex justify-center">
-              <motion.div
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 400, damping: 18 }}
-              >
-                <Link
-                  to="/subscriptions"
-                  className="group relative inline-flex items-center justify-center overflow-hidden min-w-[210px] px-8 py-4 rounded-full bg-[#48AD3E] text-white text-sm font-bold shadow-lg shadow-[#48AD3E]/25 transition-colors duration-300"
-                >
-                  <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 w-64 h-64 rounded-full bg-[#1F2A8C] scale-0 group-hover:scale-125 transition-transform duration-500 ease-out pointer-events-none" />
-                  <span className="relative z-10">Start Milk Subscription</span>
-                </Link>
-              </motion.div>
-            </div>
           </div>
         </div>
       </section>
-
-      {/* ================= IMAGE LIGHTBOX MODAL ================= */}
-      <AnimatePresence>
-        {selectedPhoto && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedPhoto(null)}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl"
-            >
-              <button
-                onClick={() => setSelectedPhoto(null)}
-                aria-label="Close photo"
-                className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-[#1F2A8C] text-white flex items-center justify-center hover:bg-[#48AD3E] transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <img
-                src={selectedPhoto.src}
-                alt={selectedPhoto.title}
-                className="w-full max-h-[75vh] object-cover"
-              />
-              <div className="p-4 text-center font-bold text-[#1F2A8C]">
-                {selectedPhoto.title}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };

@@ -198,13 +198,13 @@ const Contacts = () => {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#48AD3E]">
+            <span className="text-xl sm:text-sm outfit-bold tracking-wider uppercase text-[#48AD3E]">
               Get In Touch
             </span>
-            <h2 className="mt-1.5 text-3xl sm:text-4xl lg:text-[42px] outfit-bold text-[#1F2A8C] tracking-tight">
+            <h2 className="mt-1.5 text-4xl lg:text-[42px] outfit-bold text-[#1F2A8C] tracking-normal">
               Send Message
             </h2>
-            <p className="mt-2.5 text-xs sm:text-sm text-slate-500 dm-medium">
+            <p className="mt-2.5 text-md md:text-[17px]  text-slate-700 dm-medium">
               Have questions about our daily pure cow milk subscription or farm
               delivery? Write to us anytime.
             </p>

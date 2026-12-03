@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { adminZoneApi } from "../../../api/admin";
-import { Badge, ErrorBox, Field, Modal, inputClass } from "../../admin/adminUi";
+import { adminZoneApi } from "../../api/admin";
+import { Badge, ErrorBox, Field, Modal, inputClass } from "../admin/adminUi";
 
 const SLOT_DEFAULTS = {
   morning: { enabled: true, window: "6:00 AM - 8:00 AM", cutoffTime: "22:00" },
