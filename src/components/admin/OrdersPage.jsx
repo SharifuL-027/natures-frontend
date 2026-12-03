@@ -376,7 +376,7 @@ const OrdersPage = () => {
           </div>
 
           <select
-            className={`${inputClass} w-full sm:max-w-[12rem]`}
+            className={`${inputClass} w-full sm:max-w-48`}
             value={status}
             onChange={(e) => {
               setStatus(e.target.value);
@@ -429,7 +429,7 @@ const OrdersPage = () => {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] text-left text-sm">
+          <table className="w-full min-w-195 text-left text-sm">
             <thead className="border-b border-slate-200/80 bg-[#F3F6F9] text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-5 py-3.5">Order</th>

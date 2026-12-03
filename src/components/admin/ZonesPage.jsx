@@ -1,5 +1,16 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  MapPin,
+  CheckCircle2,
+  Truck,
+  Plus,
+  Pencil,
+  Trash2,
+  Clock,
+  Save,
+  Info,
+} from "lucide-react";
 import { adminZoneApi } from "../../api/admin";
 import { Badge, ErrorBox, Field, Modal, inputClass } from "../admin/adminUi";
 
@@ -13,7 +24,10 @@ const emptyForm = {
   city: "Dhaka",
   areas: "",
   subscriptionDeliveryCharge: "0",
-  slots: { morning: { ...SLOT_DEFAULTS.morning }, evening: { ...SLOT_DEFAULTS.evening } },
+  slots: {
+    morning: { ...SLOT_DEFAULTS.morning },
+    evening: { ...SLOT_DEFAULTS.evening },
+  },
   isActive: true,
 };
 
@@ -28,7 +42,10 @@ const toForm = (z) => ({
   city: z.city || "",
   areas: (z.areas || []).join("\n"),
   subscriptionDeliveryCharge: String(z.subscriptionDeliveryCharge ?? 0),
-  slots: { morning: slotToForm(z.slots?.morning, "morning"), evening: slotToForm(z.slots?.evening, "evening") },
+  slots: {
+    morning: slotToForm(z.slots?.morning, "morning"),
+    evening: slotToForm(z.slots?.evening, "evening"),
+  },
   isActive: z.isActive !== false,
 });
 
@@ -41,25 +58,51 @@ const slotPayload = (s) => ({
 const toPayload = (f) => ({
   name: f.name.trim(),
   ...(f.city.trim() && { city: f.city.trim() }),
-  areas: f.areas.split(/[\n,]/).map((a) => a.trim()).filter(Boolean),
+  areas: f.areas
+    .split(/[\n,]/)
+    .map((a) => a.trim())
+    .filter(Boolean),
   subscriptionDeliveryCharge: Number(f.subscriptionDeliveryCharge || 0),
-  slots: { morning: slotPayload(f.slots.morning), evening: slotPayload(f.slots.evening) },
+  slots: {
+    morning: slotPayload(f.slots.morning),
+    evening: slotPayload(f.slots.evening),
+  },
   isActive: f.isActive,
 });
 
 const SlotFields = ({ title, value, onChange }) => (
-  <div className="space-y-3 rounded-lg border p-3">
-    <label className="flex items-center gap-2 text-sm font-medium">
-      <input type="checkbox" checked={value.enabled} onChange={(e) => onChange({ enabled: e.target.checked })} />
-      {title} delivery
+  <div className="space-y-3 rounded-xl border border-slate-200/80 bg-[#F9FAFC] p-4">
+    <label className="flex items-center gap-2.5 text-sm font-bold text-[#495057] cursor-pointer">
+      <input
+        type="checkbox"
+        checked={value.enabled}
+        onChange={(e) => onChange({ enabled: e.target.checked })}
+        className="h-4 w-4 rounded border-slate-300 text-[#0AB39C] focus:ring-[#0AB39C]"
+      />
+      <Clock className="h-4 w-4 text-[#405189]" />
+      <span>{title} delivery</span>
     </label>
+
     {value.enabled && (
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 pt-1 sm:grid-cols-2">
         <Field label="Time window">
-          <input value={value.window} onChange={(e) => onChange({ window: e.target.value })} className={inputClass} />
+          <input
+            value={value.window}
+            onChange={(e) => onChange({ window: e.target.value })}
+            placeholder="e.g. 6:00 AM - 8:00 AM"
+            className={inputClass}
+          />
         </Field>
-        <Field label="Change cutoff" hint="Customers can skip or pause until this time on the day before">
-          <input type="time" value={value.cutoffTime} onChange={(e) => onChange({ cutoffTime: e.target.value })} className={inputClass} />
+        <Field
+          label="Change cutoff"
+          hint="Customers can skip or pause until this time on the day before"
+        >
+          <input
+            type="time"
+            value={value.cutoffTime}
+            onChange={(e) => onChange({ cutoffTime: e.target.value })}
+            className={inputClass}
+          />
         </Field>
       </div>
     )}
@@ -72,7 +115,10 @@ const ZoneForm = ({ zone, onClose }) => {
   const [form, setForm] = useState(isEdit ? toForm(zone) : emptyForm);
 
   const save = useMutation({
-    mutationFn: (payload) => (isEdit ? adminZoneApi.update(zone._id, payload) : adminZoneApi.create(payload)),
+    mutationFn: (payload) =>
+      isEdit
+        ? adminZoneApi.update(zone._id, payload)
+        : adminZoneApi.create(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin", "zones"] });
       onClose();
@@ -81,7 +127,10 @@ const ZoneForm = ({ zone, onClose }) => {
 
   const onText = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const setSlot = (name, patch) =>
-    setForm({ ...form, slots: { ...form.slots, [name]: { ...form.slots[name], ...patch } } });
+    setForm({
+      ...form,
+      slots: { ...form.slots, [name]: { ...form.slots[name], ...patch } },
+    });
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -89,45 +138,99 @@ const ZoneForm = ({ zone, onClose }) => {
   };
 
   return (
-    <Modal title={isEdit ? "Edit zone" : "New zone"} onClose={onClose} wide>
+    <Modal title={isEdit ? "Edit Zone" : "Create New Zone"} onClose={onClose} wide>
       <form onSubmit={onSubmit} className="space-y-4">
         <ErrorBox error={save.error} />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Zone name">
-            <input name="name" value={form.name} onChange={onText} placeholder="Dhanmondi" className={inputClass} required />
+            <input
+              name="name"
+              value={form.name}
+              onChange={onText}
+              placeholder="e.g. Dhanmondi"
+              className={inputClass}
+              required
+            />
           </Field>
           <Field label="City">
-            <input name="city" value={form.city} onChange={onText} className={inputClass} />
+            <input
+              name="city"
+              value={form.city}
+              onChange={onText}
+              placeholder="Dhaka"
+              className={inputClass}
+            />
           </Field>
         </div>
 
-        <Field label="Areas in this zone" hint="One per line. Customers can check these names for delivery.">
-          <textarea name="areas" value={form.areas} onChange={onText} rows={3} className={inputClass} />
+        <Field
+          label="Areas in this zone"
+          hint="One per line. Customers can check these names for delivery."
+        >
+          <textarea
+            name="areas"
+            value={form.areas}
+            onChange={onText}
+            rows={3}
+            placeholder={"Dhanmondi 27\nJigatola\nKalabagan"}
+            className={inputClass}
+          />
         </Field>
 
-        <Field label="Delivery charge per delivery (৳)" hint="Charged on each milk delivery. 0 = free" className="max-w-xs">
-          <input type="number" min="0" name="subscriptionDeliveryCharge" value={form.subscriptionDeliveryCharge} onChange={onText} className={inputClass} />
+        <Field
+          label="Delivery charge per delivery (৳)"
+          hint="Charged on each milk delivery. 0 = free"
+          className="max-w-xs"
+        >
+          <input
+            type="number"
+            min="0"
+            name="subscriptionDeliveryCharge"
+            value={form.subscriptionDeliveryCharge}
+            onChange={onText}
+            className={inputClass}
+          />
         </Field>
 
-        <SlotFields title="Morning" value={form.slots.morning} onChange={(p) => setSlot("morning", p)} />
-        <SlotFields title="Evening" value={form.slots.evening} onChange={(p) => setSlot("evening", p)} />
+        <div className="space-y-3">
+          <SlotFields
+            title="Morning"
+            value={form.slots.morning}
+            onChange={(p) => setSlot("morning", p)}
+          />
+          <SlotFields
+            title="Evening"
+            value={form.slots.evening}
+            onChange={(p) => setSlot("evening", p)}
+          />
+        </div>
 
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
-          Active (we deliver here)
+        <label className="flex items-center gap-2.5 rounded-xl border border-slate-200/70 bg-[#F9FAFC] p-3.5 text-sm font-semibold text-slate-700 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={form.isActive}
+            onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
+            className="h-4 w-4 rounded border-slate-300 text-[#0AB39C] focus:ring-[#0AB39C]"
+          />
+          <span>Active (we deliver milk subscriptions here)</span>
         </label>
 
-        <div className="flex justify-end gap-3">
-          <button type="button" onClick={onClose} className="rounded-lg border px-5 py-2 text-sm font-medium">
+        <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md border border-slate-200 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 transition hover:bg-slate-50 cursor-pointer"
+          >
             Cancel
           </button>
           <button
             type="submit"
             disabled={save.isPending}
-            className="rounded-lg bg-green-700 px-5 py-2 text-sm font-semibold text-white hover:bg-green-800 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#0AB39C] px-5 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-[#099885] disabled:opacity-60 cursor-pointer"
           >
-            {save.isPending ? "Saving..." : "Save zone"}
+            <Save className="h-4 w-4" />
+            <span>{save.isPending ? "Saving..." : "Save zone"}</span>
           </button>
         </div>
       </form>
@@ -152,7 +255,8 @@ const ZonesPage = () => {
 
   const remove = useMutation({
     mutationFn: (zone) => adminZoneApi.remove(zone._id),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin", "zones"] }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ["admin", "zones"] }),
   });
 
   const onDelete = (zone) => {
@@ -160,81 +264,234 @@ const ZonesPage = () => {
   };
 
   const zones = data?.zones || [];
+  const activeCount = zones.filter((z) => z.isActive).length;
+  const totalAreas = zones.reduce((acc, z) => acc + (z.areas?.length || 0), 0);
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Subscription zones</h1>
+    <div className="space-y-6">
+      {/* ================= TOP HEADER & ADD ZONE ACTION ================= */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-lg font-bold text-[#495057]">
+            Subscription Zones
+          </h2>
+          <p className="mt-0.5 text-xs sm:text-[13px] text-slate-400">
+            Define delivery coverage areas, morning/evening windows, and per-drop fees for monthly subscriptions.
+          </p>
+        </div>
+
         <button
           type="button"
           onClick={() => setEditing({})}
-          className="rounded-lg bg-green-700 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800"
+          className="inline-flex items-center gap-2 rounded-md bg-[#0AB39C] px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-white shadow-xs transition hover:bg-[#099885] cursor-pointer"
         >
-          + New zone
+          <Plus className="h-4 w-4" />
+          <span>New zone</span>
         </button>
       </div>
 
-      <p className="text-sm text-slate-500">
-        Milk subscriptions are delivered only in these zones. Normal products go all over Bangladesh (see Delivery
-        charges). A zone with addresses or subscriptions cannot be deleted: switch it off instead.
-      </p>
+      {/* ================= VELZON KPI SUMMARY CARDS ================= */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="rounded-xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_2px_rgba(56,65,74,0.06)] transition hover:-translate-y-0.5">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Configured Zones
+            </span>
+            <span className="text-xs font-semibold text-[#405189]">
+              Coverage
+            </span>
+          </div>
+          <div className="mt-4 flex items-end justify-between">
+            <div>
+              <p className="text-2xl sm:text-[26px] font-bold text-[#495057] leading-none">
+                {zones.length}
+              </p>
+              <p className="mt-2 text-xs font-medium text-slate-400">
+                Total delivery regions
+              </p>
+            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#405189]/12 text-[#405189]">
+              <MapPin className="h-5 w-5" />
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_2px_rgba(56,65,74,0.06)] transition hover:-translate-y-0.5">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Active Zones
+            </span>
+            <span className="text-xs font-semibold text-[#0AB39C]">
+              Serviceable
+            </span>
+          </div>
+          <div className="mt-4 flex items-end justify-between">
+            <div>
+              <p className="text-2xl sm:text-[26px] font-bold text-[#495057] leading-none">
+                {activeCount}
+              </p>
+              <p className="mt-2 text-xs font-medium text-slate-400">
+                Open for new subscriptions
+              </p>
+            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#0AB39C]/12 text-[#0AB39C]">
+              <CheckCircle2 className="h-5 w-5" />
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_2px_rgba(56,65,74,0.06)] transition hover:-translate-y-0.5">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Covered Neighborhoods
+            </span>
+            <span className="text-xs font-semibold text-[#D99B26]">
+              Sub-areas
+            </span>
+          </div>
+          <div className="mt-4 flex items-end justify-between">
+            <div>
+              <p className="text-2xl sm:text-[26px] font-bold text-[#495057] leading-none">
+                {totalAreas}
+              </p>
+              <p className="mt-2 text-xs font-medium text-slate-400">
+                Listed across all zones
+              </p>
+            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F7B84B]/15 text-[#D99B26]">
+              <Truck className="h-5 w-5" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Info Notice Banner */}
+      <div className="flex items-start gap-2.5 rounded-xl border border-[#405189]/15 bg-white px-4 py-3.5 text-xs text-slate-600 shadow-[0_1px_2px_rgba(56,65,74,0.04)] leading-relaxed">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#405189]" />
+        <p>
+          Milk subscriptions are delivered only in these zones. Normal products go all over Bangladesh (see{" "}
+          <b>Delivery charges</b>). A zone with existing addresses or subscriptions cannot be deleted—switch it off instead.
+        </p>
+      </div>
 
       <ErrorBox error={error || remove.error} />
 
-      <div className="overflow-x-auto rounded-xl border bg-white">
-        <table className="w-full min-w-[600px] text-left text-sm">
-          <thead className="border-b bg-slate-50 text-xs uppercase text-slate-500">
-            <tr>
-              <th className="px-4 py-3">Zone</th>
-              <th className="px-4 py-3">Charge per delivery</th>
-              <th className="px-4 py-3">Slots</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {isPending && (
+      {/* ================= MAIN ZONES TABLE CARD ================= */}
+      <div className="overflow-hidden rounded-xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(56,65,74,0.06)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4">
+          <h3 className="text-[15px] font-bold text-[#495057]">Zone Directory</h3>
+          <span className="rounded bg-[#F3F3F9] px-2.5 py-1 text-xs font-semibold text-slate-500">
+            {zones.length} {zones.length === 1 ? "Zone" : "Zones"}
+          </span>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[680px] text-left text-sm">
+            <thead className="border-b border-slate-200/80 bg-[#F3F6F9] text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <tr>
-                <td colSpan="5" className="px-4 py-8 text-center text-slate-500">
-                  Loading...
-                </td>
+                <th className="px-5 py-3.5">Zone &amp; Areas</th>
+                <th className="px-5 py-3.5">Charge per delivery</th>
+                <th className="px-5 py-3.5">Delivery Slots</th>
+                <th className="px-5 py-3.5">Status</th>
+                <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
-            )}
-            {!isPending && !zones.length && (
-              <tr>
-                <td colSpan="5" className="px-4 py-8 text-center text-slate-500">
-                  No zones yet. Add your first delivery area.
-                </td>
-              </tr>
-            )}
-            {zones.map((z) => (
-              <tr key={z._id} className="border-b last:border-0">
-                <td className="px-4 py-3">
-                  <p className="font-medium">{z.name}</p>
-                  <p className="text-xs text-slate-500">{z.city}</p>
-                </td>
-                <td className="px-4 py-3">{z.subscriptionDeliveryCharge > 0 ? `৳${z.subscriptionDeliveryCharge}` : "Free"}</td>
-                <td className="px-4 py-3">{slotSummary(z.slots)}</td>
-                <td className="px-4 py-3">
-                  <Badge tone={z.isActive ? "green" : "gray"}>{z.isActive ? "Active" : "Inactive"}</Badge>
-                </td>
-                <td className="space-x-3 px-4 py-3 text-right">
-                  <button type="button" onClick={() => setEditing(z)} className="font-medium text-green-700 hover:underline">
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onDelete(z)}
-                    disabled={remove.isPending}
-                    className="font-medium text-red-600 hover:underline disabled:opacity-50"
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {isPending &&
+                [0, 1, 2, 3].map((i) => (
+                  <tr key={i}>
+                    <td colSpan="5" className="px-5 py-4">
+                      <div className="h-9 w-full animate-pulse rounded-lg bg-slate-100" />
+                    </td>
+                  </tr>
+                ))}
+
+              {!isPending && !zones.length && (
+                <tr>
+                  <td
+                    colSpan="5"
+                    className="px-5 py-12 text-center text-sm text-slate-400"
                   >
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                    No zones configured yet. Add your first delivery area.
+                  </td>
+                </tr>
+              )}
+
+              {!isPending &&
+                zones.map((z) => (
+                  <tr
+                    key={z._id}
+                    className="transition-colors hover:bg-[#F3F6F9]/60"
+                  >
+                    <td className="px-5 py-3.5">
+                      <div className="flex items-start gap-3">
+                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0AB39C]/12 text-[#0AB39C]">
+                          <MapPin className="h-4 w-4" />
+                        </div>
+                        <div>
+                          <p className="font-bold text-[#495057]">{z.name}</p>
+                          <p className="mt-0.5 text-xs text-slate-400">
+                            {z.city}
+                            {z.areas?.length
+                              ? ` · ${z.areas.length} area(s)`
+                              : ""}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+
+                    <td className="px-5 py-3.5">
+                      {z.subscriptionDeliveryCharge > 0 ? (
+                        <span className="font-bold text-[#495057]">
+                          ৳{z.subscriptionDeliveryCharge}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center rounded-md bg-[#0AB39C]/12 px-2.5 py-0.5 text-xs font-bold text-[#0AB39C]">
+                          Free
+                        </span>
+                      )}
+                    </td>
+
+                    <td className="px-5 py-3.5">
+                      <span className="inline-flex items-center gap-1.5 rounded-md bg-[#405189]/8 px-2.5 py-1 text-xs font-semibold text-[#405189]">
+                        <Clock className="h-3.5 w-3.5" />
+                        {slotSummary(z.slots)}
+                      </span>
+                    </td>
+
+                    <td className="px-5 py-3.5">
+                      <Badge tone={z.isActive ? "green" : "gray"}>
+                        {z.isActive ? "Active" : "Inactive"}
+                      </Badge>
+                    </td>
+
+                    <td className="px-5 py-3.5 text-right">
+                      <div className="inline-flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditing(z)}
+                          className="inline-flex items-center gap-1 rounded-md bg-[#405189]/10 px-3 py-1.5 text-xs font-bold text-[#405189] transition hover:bg-[#405189] hover:text-white cursor-pointer"
+                        >
+                          <Pencil className="h-3 w-3" />
+                          <span>Edit</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => onDelete(z)}
+                          disabled={remove.isPending}
+                          className="inline-flex items-center gap-1 rounded-md bg-[#F06548]/10 px-3 py-1.5 text-xs font-bold text-[#F06548] transition hover:bg-[#F06548] hover:text-white disabled:opacity-50 cursor-pointer"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                          <span>Delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {editing && <ZoneForm zone={editing} onClose={() => setEditing(null)} />}
