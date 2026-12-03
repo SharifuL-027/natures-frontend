@@ -234,12 +234,12 @@ const Hero = () => {
       </div>
 
       {/* Bottom Organic Wave Divider */}
-      <div className="absolute bottom-[-1px] left-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
+      <div className="absolute -bottom-px left-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
         <svg
           viewBox="0 0 1440 110"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-[55px] sm:h-[85px] lg:h-[105px]"
+          className="w-full h-13.75 sm:h-21.25 lg:h-26.25"
           preserveAspectRatio="none"
         >
           <path
