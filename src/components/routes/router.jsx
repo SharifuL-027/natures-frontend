@@ -21,6 +21,14 @@ import Checkout from "../pages/Checkout";
 import OrderSuccess from "../pages/OrderSuccess";
 import TrackOrder from "../pages/TrackOrder";
 import SettingsPage from "../admin/SettingsPage";
+import PrivateRoute from "./PrivateRoute";
+import Subscribe from "../pages/Subscribe";
+import AccountLayout from "../account/AccountLayout";
+import MySubscriptions from "../account/MySubscriptions";
+import MyInvoices from "../account/MyInvoices";
+import MyOrders from "../account/MyOrders";
+import MyAddresses from "../account/MyAddresses";
+import MyProfile from "../account/MyProfile";
 
 export const router = createBrowserRouter([
   {
@@ -61,6 +69,24 @@ export const router = createBrowserRouter([
         { path: "deliveries", element: <DeliveriesPage /> },
         { path: "invoices", element: <InvoicesPage /> },
         { path: "settings", element: <SettingsPage /> },
+      ],
+    },
+  ],
+},
+{
+  element: <PrivateRoute />,          // login lagbe
+  children: [
+    { path: "subscribe", element: <Subscribe /> },
+    {
+      path: "account",
+      element: <AccountLayout />,
+      children: [
+        { index: true, element: <Navigate to="subscriptions" replace /> },
+        { path: "subscriptions", element: <MySubscriptions /> },
+        { path: "invoices", element: <MyInvoices /> },
+        { path: "orders", element: <MyOrders /> },
+        { path: "addresses", element: <MyAddresses /> },
+        { path: "profile", element: <MyProfile /> },
       ],
     },
   ],
