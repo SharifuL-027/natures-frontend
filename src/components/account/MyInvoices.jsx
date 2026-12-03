@@ -2,7 +2,7 @@ import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { invoiceApi } from "../../api/endpoints";
 import { Empty, ErrorText, Pill, btnOutline } from "./ui";
-import { formatDateTime, formatDay, formatPrice, label } from "../../utils/format";
+import { formatDateTime, formatDay, formatPrice, label } from "../../utils/Format";
 import { PAYMENT_NOTE } from "../../utils/config";
 
 const tone = (s) => ({ paid: "green", unpaid: "amber", overdue: "red" })[s] || "gray";
