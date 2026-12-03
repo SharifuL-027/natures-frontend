@@ -48,6 +48,12 @@ const toForm = (p) => ({
   isActive: p.isActive !== false,
 });
 
+// "500" + unit "ml" -> "500 ml". Shoppers see this label, so a bare number would look wrong.
+const variantLabel = (v) => {
+  const label = v.label.trim();
+  return /^\d+(\.\d+)?$/.test(label) ? `${label} ${v.unit}` : label;
+};
+
 // Form state -> API body. Optional empty fields are left out, because the backend rejects "".
 const toPayload = (f) => ({
   name: f.name.trim(),
@@ -56,7 +62,7 @@ const toPayload = (f) => ({
   images: f.images,
   variants: f.variants.map((v) => ({
     ...(v._id && { _id: v._id }),
-    label: v.label.trim(),
+    label: variantLabel(v),
     unit: v.unit,
     price: Number(v.price),
     ...(v.compareAtPrice !== "" && { compareAtPrice: Number(v.compareAtPrice) }),
@@ -230,7 +236,7 @@ const ProductFormPage = () => {
 
         {form.variants.map((v, i) => (
           <div key={v._id || `new-${i}`} className="grid grid-cols-2 gap-3 rounded-lg border p-3 md:grid-cols-6">
-            <Field label="Label" className="col-span-2 md:col-span-1">
+            <Field label="Label" hint="Shown to customers, e.g. 500 ml" className="col-span-2 md:col-span-1">
               <input
                 value={v.label}
                 onChange={(e) => setVariant(i, { label: e.target.value })}

@@ -31,7 +31,7 @@ const ProductCard = ({ product }) => {
               src={product.images[0].url}
               alt={product.name}
               loading="lazy"
-              className="h-full w-full object-cover rounded-none transition-transform duration-500 ease-out group-hover:scale-108"
+              className="h-full w-full object-contain rounded-none"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-sm font-medium text-slate-400">
