@@ -67,7 +67,7 @@ const SubscriptionBanner = () => {
           </div>
 
           {/* Right: Supporting Paragraph */}
-          <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dm-medium lg:col-span-6">
+          <p className="text-sm md:text-[17px] leading-relaxed text-justify text-slate-600 dm-medium lg:col-span-6">
             Subscribe once and get 100% pure, farm-fresh cow milk delivered to
             your doorstep every morning. Choose your daily quantity, customize
             delivery days, and pause or skip anytime with zero hassle.
