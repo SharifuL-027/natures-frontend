@@ -112,7 +112,7 @@ const Subscribe = () => {
   };
 
   const onSubmit = (e) => {
-    e.preventDefault();
+    e?.preventDefault();
     setFormError("");
     if (!variant) return setFormError("Please choose a size");
     if (!address) return setFormError("Please add a delivery address");
@@ -203,7 +203,8 @@ const Subscribe = () => {
       <h1 className="text-3xl font-bold text-[#1F2A8C]">Milk subscription</h1>
       <p className="mt-1 text-slate-600">Fresh milk at your door on the days you choose. You pay at the start of each month.</p>
 
-      <form onSubmit={onSubmit} className="mt-6 grid gap-6 lg:grid-cols-[1fr_330px]" noValidate>
+      {/* A div, not a form: AddressForm has its own form and forms cannot be nested */}
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_330px]">
         <div className="space-y-6">
           {/* Product */}
           <Card title="1. What do you want?">
@@ -405,14 +406,15 @@ const Subscribe = () => {
           )}
 
           <button
-            type="submit"
+            type="button"
+            onClick={onSubmit}
             disabled={create.isPending || !variant || !address || !zone}
             className="w-full rounded-lg bg-[#48AD3E] py-3 font-bold text-white transition hover:bg-[#3d9634] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {create.isPending ? "Creating..." : "Subscribe"}
           </button>
         </aside>
-      </form>
+      </div>
     </div>
   );
 };
