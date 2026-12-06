@@ -75,7 +75,7 @@ const Contacts = () => {
       {/* ================= 1. TOP PAGE BANNER WITH BOTTOM WAVE & FIXED PARALLAX ================= */}
       <section
         style={{ backgroundImage: `url(${heroBannerImg})` }}
-        className="relative w-full h-[320px] sm:h-[380px] lg:h-[430px] flex items-center justify-center bg-cover bg-center bg-no-repeat md:bg-fixed overflow-hidden bg-[#1F2A8C]"
+        className="relative w-full h-80 sm:h-95 lg:h-107.5 flex items-center justify-center bg-cover bg-center bg-no-repeat md:bg-fixed overflow-hidden bg-[#1F2A8C]"
       >
         <div className="absolute inset-0 bg-[#101854]/65" />
 
@@ -174,15 +174,15 @@ const Contacts = () => {
 
       {/* ================= 3. FULL-WIDTH GOOGLE MAP SECTION ================= */}
       <section className="relative w-full h-95 sm:h-112.5 lg:h-120 bg-[#F7F4EB] border-y border-slate-200/70">
-        <iframe
-          title="Nature's Dairy Uttara Location"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29186.92013259211!2d90.37828805!3d23.87667185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c5d05e7074dd%3A0xd1c58803078f08e7!2sUttara%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
-          className="w-full h-full border-0 filter contrast-[1.02]"
-          allowFullScreen=""
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      </section>
+  <iframe
+    title="Natures Dairy Green Road Location"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.9024!2d90.3873717!3d23.7526131!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8a4e9051ee9%3A0xc87a26d7f740be54!2sNatures%20Dairy%2C%20147%2FD%20Green%20Rd%2C%20Dhaka%201215!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
+    className="w-full h-full border-0 filter contrast-[1.02]"
+    allowFullScreen=""
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+  />
+</section>
 
       {/* ================= 4. CENTERED SEND MESSAGE FORM ================= */}
       <section className="w-full py-20 sm:py-28 bg-white">

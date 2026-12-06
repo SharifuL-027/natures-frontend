@@ -6,7 +6,7 @@ import {
   Phone,
   Search,
   User,
-  ShoppingBag,
+  ShoppingCart,
   ChevronRight,
   ChevronDown,
   Menu,
@@ -118,7 +118,7 @@ const Navbar = () => {
 
               <div className="hidden md:flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#48AD3E] shrink-0" />
-                <span>Uttara, Dhaka-1230, Bangladesh</span>
+                <span>147/D Green Road, Dhaka, Bangladesh</span>
               </div>
 
               <a
@@ -206,11 +206,11 @@ const Navbar = () => {
             </div>
 
             {/* Right: search, account, cart, mobile menu trigger */}
-            <div className="flex items-center gap-4 sm:gap-6">
+            <div className="flex items-center gap-3.5 sm:gap-5">
               <button
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
                 aria-label="Search products"
-                className="text-[#1F2A8C] hover:text-[#48AD3E] transition-colors cursor-pointer"
+                className="flex items-center justify-center w-10 h-10 rounded-full text-[#1F2A8C] hover:bg-[#F7F4EB] hover:text-[#48AD3E] transition-colors cursor-pointer"
               >
                 <Search className="w-5 h-5 stroke-[2.2]" />
               </button>
@@ -243,19 +243,20 @@ const Navbar = () => {
                 <Link
                   to="/login"
                   aria-label="Login"
-                  className="text-[#1F2A8C] hover:text-[#48AD3E] transition-colors"
+                  className="flex items-center justify-center w-10 h-10 rounded-full text-[#1F2A8C] hover:bg-[#F7F4EB] hover:text-[#48AD3E] transition-colors"
                 >
-                  <User className="w-5 h-5 fill-[#1F2A8C]" />
+                  <User className="w-5 h-5 stroke-[2.2]" />
                 </Link>
               )}
 
+              {/* Upgraded Cart Icon Button with Floating Counter Badge */}
               <Link
                 to="/cart"
                 aria-label="Shopping Cart"
-                className="flex items-center gap-1.5 group"
+                className="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#F7F4EB] text-[#1F2A8C] hover:bg-[#48AD3E] hover:text-white transition-all duration-200 group shadow-2xs"
               >
-                <ShoppingBag className="w-5 h-5 fill-[#1F2A8C] text-[#1F2A8C] group-hover:fill-[#48AD3E] group-hover:text-[#48AD3E] transition-colors" />
-                <span className="w-6 h-6 rounded-full bg-[#48AD3E] text-white text-xs font-bold flex items-center justify-center shadow-xs">
+                <ShoppingCart className="w-[19px] h-[19px] stroke-[2.2] transition-transform duration-200 group-hover:scale-105" />
+                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-[#48AD3E] group-hover:bg-[#1F2A8C] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white transition-colors">
                   {cartCount}
                 </span>
               </Link>
@@ -263,9 +264,9 @@ const Navbar = () => {
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
                 aria-label="Open Full Menu"
-                className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-[#F7F4EB] text-[#1F2A8C] hover:bg-[#48AD3E] hover:text-white transition-colors cursor-pointer"
+                className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-[#F7F4EB] text-[#1F2A8C] hover:bg-[#48AD3E] hover:text-white transition-colors cursor-pointer"
               >
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5 stroke-[2.2]" />
               </button>
             </div>
           </nav>
@@ -425,7 +426,9 @@ const Navbar = () => {
                     <p className="text-sm font-bold text-[#1F2A8C]">
                       {user.name}
                     </p>
-                    <p className="text-xs text-slate-500">{user.email || user.phone}</p>
+                    <p className="text-xs text-slate-500">
+                      {user.email || user.phone}
+                    </p>
                   </div>
                 </div>
 

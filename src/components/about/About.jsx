@@ -254,10 +254,10 @@ const About = () => {
       {/* ================= 3. PURE FIXED PARALLAX COW SECTION (NO VIDEO) ================= */}
       <section
         style={{ backgroundImage: `url(${parallaxCowsImg})` }}
-        className="relative w-full h-[400px] sm:h-[460px] lg:h-[520px] flex items-center justify-center bg-cover bg-center bg-no-repeat md:bg-fixed overflow-hidden"
+        className="relative w-full h-100 sm:h-115 lg:h-130 flex items-center justify-center bg-cover bg-center bg-no-repeat md:bg-fixed overflow-hidden"
       >
         {/* Dark Contrast Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#101854]/60 via-black/45 to-[#101854]/65" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#101854]/60 via-black/45 to-[#101854]/65" />
 
         {/* Center Clean Typography */}
         <motion.div
@@ -280,8 +280,8 @@ const About = () => {
       </section>
 
       {/* ================= 4. FARM STATS + MONTHLY SUBSCRIPTION SECTION ================= */}
-      <section className="relative w-full py-20 sm:py-28 bg-gradient-to-b from-white via-[#F7F4EB]/55 to-[#F7F4EB]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <section className="relative w-full py-20 sm:py-28 bg-linear-to-b from-white via-[#F7F4EB]/55 to-[#F7F4EB]">
+        <div className="max-w-360 mx-auto px-4 sm:px-6 lg:px-10">
           {/* 3-Column Visual Stats Row */}
           <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 text-center">
             {farmStats.map((stat, idx) => (
