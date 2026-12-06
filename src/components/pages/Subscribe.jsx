@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { catalogApi, subscriptionApi, userApi, zoneApi } from "../../api/endpoints";
 import { getErrorMessage, getFieldErrors } from "../../api/axios";
@@ -190,6 +191,15 @@ const Subscribe = () => {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      {/* Back to the main website */}
+      <Link
+        to="/"
+        className="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1F2A8C] transition-colors hover:text-[#48AD3E]"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        Back to website
+      </Link>
+
       <h1 className="text-3xl font-bold text-[#1F2A8C]">Milk subscription</h1>
       <p className="mt-1 text-slate-600">Fresh milk at your door on the days you choose. You pay at the start of each month.</p>
 
