@@ -122,11 +122,11 @@ const Navbar = () => {
               </div>
 
               <a
-                href="tel:+8801700000000"
+                href="tel:+8801332544429"
                 className="hidden sm:flex items-center gap-2 hover:text-[#68D35E] transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#48AD3E] shrink-0" />
-                <span>+880 1700-000000</span>
+                <span>+8801332-544429</span>
               </a>
             </div>
 
@@ -489,11 +489,11 @@ const Navbar = () => {
         <div className="bg-[#1F2A8C] text-white px-5 py-4 shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
             <a
-              href="tel:+8801700000000"
+              href="tel:+8801332544429"
               className="flex items-center gap-1.5 text-white/90 hover:text-[#68D35E]"
             >
               <Phone className="w-3.5 h-3.5 text-[#48AD3E]" />
-              <span>+880 1700-000000</span>
+              <span>+8801332-544429</span>
             </a>
 
             <div className="flex items-center gap-3 text-[#48AD3E]">
