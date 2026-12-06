@@ -46,7 +46,7 @@ const PromiseSection = () => {
           src={milkSplashImg}
           alt="Pure Milk Splash"
           variants={splashVariants}
-          className="block w-[115%] sm:w-[90%] md:w-[80%] max-w-[950px] h-auto object-contain object-bottom select-none drop-shadow-[0_-10px_25px_rgba(31,42,140,0.08)]"
+          className="block w-[115%] sm:w-[90%] md:w-[80%] max-w-237.5 h-auto object-contain object-bottom select-none drop-shadow-[0_-10px_25px_rgba(31,42,140,0.08)]"
         />
       </motion.div>
 

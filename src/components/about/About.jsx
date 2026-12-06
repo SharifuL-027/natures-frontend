@@ -13,12 +13,9 @@ import {
 } from "lucide-react";
 
 // 👉 আপনি চাইলে নিচের ছবিগুলোর জায়গায় আপনার নিজের ফার্ম ও গরুর ছবি বসাতে পারেন:
-const heroBannerImg =
-  "https://res.cloudinary.com/kpuio2i4/image/upload/q_auto/f_auto/v1796289844/Gemini_Generated_Image_7k1g877k1g877k1g_sq6pm9.jpg";
-const farmStoryImg =
-  "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=1000&q=80";
-const parallaxCowsImg =
-  "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1920&q=80";
+const heroBannerImg ="https://res.cloudinary.com/kpuio2i4/image/upload/q_auto/f_auto/v1796289844/Gemini_Generated_Image_7k1g877k1g877k1g_sq6pm9.jpg";
+const farmStoryImg ="https://res.cloudinary.com/kpuio2i4/image/upload/v1796541748/Bottle_standing_on_creamy_backgr__8ee1e29f_2K_vcdi5j.jpg";
+const parallaxCowsImg ="https://res.cloudinary.com/kpuio2i4/image/upload/v1796541219/cow-bulls-cowshed-farm_1_dgkmgl.jpg";
 
 const farmHighlights = [
   "100% pure, unprocessed raw cow milk collected fresh every morning",
@@ -159,7 +156,7 @@ const About = () => {
 
       {/* ================= 2. FARM STORY + 4 FEATURE PILLARS ================= */}
       <section className="w-full py-16 sm:py-24 bg-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-360 mx-auto px-4 sm:px-6 lg:px-10">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-14">
             {/* Left Text */}
             <motion.div
@@ -214,7 +211,7 @@ const About = () => {
                 <img
                   src={farmStoryImg}
                   alt="Fresh cow milk bottles at farm"
-                  className="w-full h-[300px] sm:h-[370px] object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-75 sm:h-92.5 object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               </div>
             </motion.div>
@@ -241,10 +238,10 @@ const About = () => {
                   <div className="w-14 h-14 rounded-full bg-[#48AD3E] text-white flex items-center justify-center shadow-md shadow-[#48AD3E]/25 group-hover:bg-[#1F2A8C] transition-colors duration-300">
                     <Icon className="w-6 h-6 stroke-[2]" />
                   </div>
-                  <h3 className="mt-4 text-base sm:text-[17px] outfit-bold text-[#1F2A8C] group-hover:text-[#48AD3E] transition-colors">
+                  <h3 className="mt-4 text-[15px] md:text-[18px] outfit-bold text-[#1F2A8C] group-hover:text-[#48AD3E] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-[13px] text-slate-500 dm-medium leading-relaxed">
+                  <p className="mt-1.5 text-md md:text-[15px] text-slate-500 dm-medium leading-relaxed">
                     {item.description}
                   </p>
                 </motion.div>
