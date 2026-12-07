@@ -115,7 +115,7 @@ const Hero = () => {
       </AnimatePresence>
 
       {/* Center Animated Content */}
-      <div className="relative z-10 h-full max-w-4xl mx-auto px-6 flex flex-col items-center justify-center text-center pb-14">
+      <div className="relative z-10 h-full max-w-5xl mx-auto px-6 flex flex-col items-center justify-center text-center pb-14">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide.id}
@@ -126,7 +126,7 @@ const Hero = () => {
             className="flex flex-col items-center"
           >
             {/* Masked Headline Reveal */}
-            <h1 className="text-4xl sm:text-5xl md:text-[62px] outfit-bold text-white leading-[1.12] tracking-tight drop-shadow-sm">
+            <h1 className="text-4xl md:text-[70px] outfit-bold text-gray-50 leading-[1.12] tracking-tight drop-shadow-sm">
               <span className="block overflow-hidden pb-1">
                 <motion.span variants={maskedLineVariants} className="block">
                   {currentSlide.titleLine1}
@@ -142,7 +142,7 @@ const Hero = () => {
             {/* Subtitle Fade-Up */}
             <motion.p
               variants={fadeUpVariants}
-              className="mt-4 max-w-2xl md:text-[18px] text-base text-white/95 dm-medium leading-relaxed drop-shadow-xs"
+              className="mt-4 max-w-2xl md:text-[20px] text-base text-white dm-medium leading-relaxed drop-shadow-xs"
             >
               {currentSlide.description}
             </motion.p>

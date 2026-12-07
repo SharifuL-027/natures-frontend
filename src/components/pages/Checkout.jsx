@@ -110,7 +110,7 @@ const Checkout = () => {
 
   return (
     <div className="min-h-screen bg-[#F7F4EB]/75 py-8 sm:py-12">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* ================= TOP HEADER BANNER CARD ================= */}
         <div className="relative overflow-hidden rounded-3xl border border-emerald-100/90 bg-white p-6 sm:p-8 shadow-[0_8px_30px_rgba(31,42,140,0.04)]">
           <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#48AD3E]/8 blur-2xl" />
@@ -131,10 +131,6 @@ const Checkout = () => {
                   <ShoppingBag className="h-6 w-6 stroke-[2.2]" />
                 </div>
                 <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#48AD3E]">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    <span>Fast Doorstep Delivery</span>
-                  </div>
                   <h1 className="mt-0.5 text-2xl sm:text-3xl outfit-bold text-[#1F2A8C]">Checkout</h1>
                   <p className="mt-1 text-sm text-slate-600 dm-medium">
                     Complete your delivery details to receive farm-fresh dairy at your door.
