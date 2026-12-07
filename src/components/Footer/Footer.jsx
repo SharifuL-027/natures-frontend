@@ -76,7 +76,7 @@ const Footer = () => {
               Address
             </h4>
             <p className="mt-2 text-sm font-semibold text-white">
-              Uttara, Dhaka-1230, Bangladesh
+              147/D Green Road, Dhaka, Bangladesh, Dhaka, Bangladesh
             </p>
           </div>
 
@@ -86,10 +86,10 @@ const Footer = () => {
               Phone
             </h4>
             <a
-              href="tel:+8801700000000"
+              href="tel:+8801332544429"
               className="mt-2 text-sm font-semibold text-white hover:text-[#68D35E] transition-colors"
             >
-              +880 1700-000000
+              +8801332-544429
             </a>
           </div>
         </motion.div>
