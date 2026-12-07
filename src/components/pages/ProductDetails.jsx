@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -17,6 +17,7 @@ import {
   Droplets,
   Sparkles,
   ZoomIn,
+  Zap,
 } from "lucide-react";
 import { catalogApi } from "../../api/endpoints";
 import { getErrorMessage } from "../../api/axios";
@@ -25,6 +26,7 @@ import { formatPrice } from "../shared/ProductCard";
 
 const ProductDetails = () => {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const addItem = useCart((s) => s.add);
 
   const [variantId, setVariantId] = useState(null);
@@ -60,6 +62,12 @@ const ProductDetails = () => {
   const onAdd = () => {
     addItem(product._id, variant._id, quantity);
     setAdded(true);
+  };
+
+  // Buy now: put the item in the cart (if there is room) and go straight to checkout
+  const onBuyNow = () => {
+    if (canAddMore) addItem(product._id, variant._id, quantity);
+    navigate("/checkout");
   };
 
   const handleImageMouseMove = (e) => {
@@ -373,6 +381,19 @@ const ProductDetails = () => {
                 <span className="relative z-10">
                   {outOfStock ? "Out of stock" : "Add to cart"}
                 </span>
+              </motion.button>
+
+              {/* Buy now: add to cart and open checkout */}
+              <motion.button
+                type="button"
+                onClick={onBuyNow}
+                disabled={outOfStock}
+                whileHover={{ scale: outOfStock ? 1 : 1.03, y: -1 }}
+                whileTap={{ scale: outOfStock ? 1 : 0.97 }}
+                className="inline-flex h-13 min-w-[160px] items-center justify-center gap-2.5 rounded-full border-2 border-[#1F2A8C] bg-white px-8 text-sm font-bold text-[#1F2A8C] transition-colors hover:bg-[#1F2A8C] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              >
+                <Zap className="h-4 w-4 stroke-[2.3]" />
+                <span>Buy now</span>
               </motion.button>
             </div>
 
