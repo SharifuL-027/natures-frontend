@@ -7,23 +7,23 @@ const slides = [
   {
     id: 1,
     image:
-      "https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=1920&q=80",
-    titleLine1: "Eco Milk and Dairy",
-    titleLine2: "Products",
+      "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=1920&q=80",
+    titleLine1: "Pure, Farm-Fresh",
+    titleLine2: "Cow Milk",
     description:
-      "Pure, organic farm-fresh milk, homemade yogurt, and artisanal dairy crafted daily from healthy pasture-raised cattle.",
-    primaryBtn: { text: "Read more", link: "/about" },
-    secondaryBtn: { text: "Contact us", link: "/contacts" },
+      "100% raw, unadulterated cow milk collected daily from healthy, pasture-raised cows and chilled immediately to lock in natural freshness.",
+    primaryBtn: { text: "Order Fresh Milk", link: "/products" },
+    secondaryBtn: { text: "Monthly Subscription", link: "/subscribe" },
   },
   {
     id: 2,
     image:
-      "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1920&q=80",
-    titleLine1: "Farm Fresh Livestock",
-    titleLine2: "& Pure Ghee",
+      "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=1920&q=80",
+    titleLine1: "Morning Doorstep",
+    titleLine2: "Milk Delivery",
     description:
-      "100% preservative-free dairy delivered straight from Nature's Dairy farms to your doorstep every morning.",
-    primaryBtn: { text: "Shop Products", link: "/products" },
+      "Zero preservatives, zero water added—hygienically sealed fresh cow milk delivered straight from Nature's Dairy farms every morning.",
+    primaryBtn: { text: "Start Milk Plan", link: "/subscribe" },
     secondaryBtn: { text: "Contact us", link: "/contacts" },
   },
 ];

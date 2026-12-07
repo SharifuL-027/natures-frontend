@@ -7,6 +7,7 @@ import { useAuth } from "../../store/authStore";
 import { useCart } from "../../store/cartStore";
 import { useCartView } from "../../hooks/useCartView";
 import { formatPrice } from "../../utils/Format";
+import { isValidBdPhone, normalizePhone, saveGuestOrder } from "../../utils/guestOrders";
 
 const inputClass =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-800 outline-none transition focus:border-[#48AD3E] focus:ring-2 focus:ring-[#48AD3E]/20";
@@ -33,13 +34,16 @@ const Checkout = () => {
     setForm((f) => ({ ...f, fullName: f.fullName || user.name || "", phone: f.phone || user.phone || "" }));
   }, [user]);
 
+  // Accepts 01711111111, +880 1711-111111, 8801711111111 etc. and sends 01XXXXXXXXX
+  const phoneNumber = normalizePhone(form.phone);
+
   const place = useMutation({
     mutationFn: () =>
       orderApi.checkout({
         items,
         shipping: {
           fullName: form.fullName.trim(),
-          phone: form.phone.trim(),
+          phone: phoneNumber,
           district: form.district,
           area: form.area.trim(),
           addressLine: form.addressLine.trim(),
@@ -50,6 +54,8 @@ const Checkout = () => {
       }),
     onSuccess: ({ order }) => {
       clearCart();
+      // Guests have no "My orders" page, so remember the order on this device for tracking
+      if (!user) saveGuestOrder(order.orderNumber, phoneNumber);
       navigate("/order-success", { state: { order }, replace: true });
     },
   });
@@ -69,6 +75,10 @@ const Checkout = () => {
 
   const onSubmit = (e) => {
     e.preventDefault();
+    if (!isValidBdPhone(phoneNumber)) {
+      setFormError("Please enter a valid phone number, e.g. 01XXXXXXXXX or +8801XXXXXXXXX");
+      return;
+    }
     if (!form.district) {
       setFormError("Please select your district");
       return;
@@ -129,7 +139,7 @@ const Checkout = () => {
                 type="tel"
                 inputMode="numeric"
                 autoComplete="tel"
-                placeholder="01XXXXXXXXX"
+                placeholder="01XXXXXXXXX or +8801XXXXXXXXX"
                 value={form.phone}
                 onChange={onChange}
                 className={inputClass}

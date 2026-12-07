@@ -121,7 +121,7 @@ const Footer = () => {
           <motion.a
             whileHover={{ y: -3, scale: 1.08 }}
             whileTap={{ scale: 0.94 }}
-            href="https://facebook.com"
+            href="https://www.facebook.com/profile.php?id=61596770975871"
             target="_blank"
             rel="noreferrer"
             aria-label="Facebook"

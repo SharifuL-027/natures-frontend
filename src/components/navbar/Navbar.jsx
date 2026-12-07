@@ -240,13 +240,22 @@ const Navbar = () => {
                   </button>
                 </div>
               ) : (
-                <Link
-                  to="/login"
-                  aria-label="Login"
-                  className="flex items-center justify-center w-10 h-10 rounded-full text-[#1F2A8C] hover:bg-[#F7F4EB] hover:text-[#48AD3E] transition-colors"
-                >
-                  <User className="w-5 h-5 stroke-[2.2]" />
-                </Link>
+                <>
+                  {/* Guests only: track an order without logging in */}
+                  <Link
+                    to="/track-order"
+                    className="hidden sm:inline text-sm font-bold text-[#1F2A8C] hover:text-[#48AD3E] transition-colors"
+                  >
+                    Track order
+                  </Link>
+                  <Link
+                    to="/login"
+                    aria-label="Login"
+                    className="flex items-center justify-center w-10 h-10 rounded-full text-[#1F2A8C] hover:bg-[#F7F4EB] hover:text-[#48AD3E] transition-colors"
+                  >
+                    <User className="w-5 h-5 stroke-[2.2]" />
+                  </Link>
+                </>
               )}
 
               {/* Upgraded Cart Icon Button with Floating Counter Badge */}
@@ -464,23 +473,34 @@ const Navbar = () => {
                 </div>
               </>
             ) : (
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-bold text-[#1F2A8C]">
-                    Welcome to Nature&apos;s Dairy
-                  </p>
-                  <p className="text-xs text-slate-500">
-                    Sign in to manage orders &amp; milk subscriptions
-                  </p>
+              <>
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-bold text-[#1F2A8C]">
+                      Welcome to Nature&apos;s Dairy
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      Sign in to manage orders &amp; milk subscriptions
+                    </p>
+                  </div>
+                  <Link
+                    to="/login"
+                    onClick={closeMobileMenu}
+                    className="shrink-0 px-5 py-2.5 rounded-full bg-[#48AD3E] text-white text-sm font-bold shadow-sm"
+                  >
+                    Login
+                  </Link>
                 </div>
+
+                {/* Guests only: track an order without logging in */}
                 <Link
-                  to="/login"
+                  to="/track-order"
                   onClick={closeMobileMenu}
-                  className="shrink-0 px-5 py-2.5 rounded-full bg-[#48AD3E] text-white text-sm font-bold shadow-sm"
+                  className="flex items-center justify-center w-full py-2.5 rounded-xl border border-emerald-200 text-[#1F2A8C] text-sm font-bold"
                 >
-                  Login
+                  Track order
                 </Link>
-              </div>
+              </>
             )}
           </div>
         </div>
