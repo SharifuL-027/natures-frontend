@@ -14,6 +14,7 @@ import {
   ExternalLink,
   LogOut,
   Milk,
+  Newspaper,
 } from "lucide-react";
 import { useAuth } from "../../store/authStore";
 
@@ -31,6 +32,7 @@ const menuGroups = [
     heading: "CATALOG & SETTINGS",
     items: [
       { to: "/admin/products", label: "Products", Icon: Package },
+      { to: "/admin/blog", label: "Blog", Icon: Newspaper },
       { to: "/admin/zones", label: "Subscription zones", Icon: MapPin },
       { to: "/admin/settings", label: "Delivery charges", Icon: Settings },
     ],

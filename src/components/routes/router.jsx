@@ -11,9 +11,11 @@ import OrdersPage from "../admin/OrdersPage";
 import DeliveriesPage from "../admin/DeliveriesPage";
 import SubscriptionsPage from "../admin/SubscriptionsPage";
 import InvoicesPage from "../admin/InvoicesPage";
+import AdminBlog from "../admin/AdminBlog";
 import Register from "../pages/Register";
 import Products from "../pages/Products";
 import ProductDetails from "../pages/ProductDetails";
+import Blog from "../Blog/Blog"
 import About from "../about/About";
 import Contacts from "../contact/Contacts";
 import Cart from "../pages/Cart";
@@ -43,6 +45,8 @@ export const router = createBrowserRouter([
       { path: "register", element: <Register /> },
       { path: "products", element: <Products /> },
       { path: "products/:slug", element: <ProductDetails /> },
+      { path: "blog", element: <Blog /> },
+      { path: "blog/:slug", element: <Blog /> },
       { path: "about", element: <About /> }, 
       { path: "contacts", element: <Contacts/> },
       { path: "cart", element: <Cart /> },
@@ -63,6 +67,7 @@ export const router = createBrowserRouter([
         { path: "products", element: <ProductsPage /> },
         { path: "products/new", element: <ProductFormPage /> },
         { path: "products/:id/edit", element: <ProductFormPage /> },
+        { path: "blog", element: <AdminBlog /> },
         { path: "zones", element: <ZonesPage /> },
         { path: "orders", element: <OrdersPage /> },
         { path: "subscriptions", element: <SubscriptionsPage /> },
