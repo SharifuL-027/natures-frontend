@@ -1,3 +1,4 @@
+import FaqSection from "../home/FaqSection";
 import FirmAbout from "../home/FirmAbout";
 import Hero from "../home/Hero";
 import MilkShowcase from "../home/MilkShowcase";
@@ -14,6 +15,7 @@ const Home = () => {
       <MilkShowcase/>
       <SubscriptionBanner/>
       <PromiseSection/>
+      <FaqSection/>
     </div>
   );
 };

@@ -18,7 +18,7 @@ const slides = [
   {
     id: 2,
     image:
-      "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=1920&q=80",
+      "https://res.cloudinary.com/nyzot6mf/image/upload/v1797833544/Gemini_Generated_Image_82f8018fa85c6461.jpg",
     titleLine1: "Morning Doorstep",
     titleLine2: "Milk Delivery",
     description:

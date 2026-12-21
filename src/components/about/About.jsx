@@ -387,7 +387,7 @@ const About = () => {
                   transition={{ type: "spring", stiffness: 400, damping: 18 }}
                 >
                   <Link
-                    to="/subscriptions"
+                    to="/subscribe"
                     className="group relative inline-flex items-center justify-center overflow-hidden min-w-[230px] px-9 py-4 rounded-full bg-[#48AD3E] text-white text-sm font-bold shadow-lg shadow-[#48AD3E]/25 transition-colors duration-300"
                   >
                     <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 w-64 h-64 rounded-full bg-[#1F2A8C] scale-0 group-hover:scale-125 transition-transform duration-500 ease-out pointer-events-none" />

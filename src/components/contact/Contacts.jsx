@@ -19,13 +19,13 @@ const contactDetails = [
     id: 1,
     Icon: MapPin,
     title: "Location",
-    lines: ["Sector 10, Uttara, Dhaka-1230", "Bangladesh"],
+    lines: ["147/D Green Road", "Dhaka, Bangladesh"],
   },
   {
     id: 2,
     Icon: Phone,
-    title: "Phones",
-    lines: ["+880 1700-000000", "+880 1800-000000"],
+    title: "Phone",
+    lines: ["01332-544429"],
     isLink: true,
     prefix: "tel:",
   },
@@ -33,7 +33,7 @@ const contactDetails = [
     id: 3,
     Icon: Mail,
     title: "Email",
-    lines: ["support@naturesdairy.com", "orders@naturesdairy.com"],
+    lines: ["info@natureslivestock.com"],
     isLink: true,
     prefix: "mailto:",
   },
@@ -155,7 +155,14 @@ const Contacts = () => {
                       item.isLink ? (
                         <a
                           key={i}
-                          href={`${item.prefix}${line.replace(/\s+/g, "")}`}
+                          href={
+                            item.prefix === "tel:"
+                              ? `tel:${line.replace(/[^\d+]/g, "")}`
+                              : `${item.prefix}${line.replace(/\s+/g, "")}`
+                          }
+                          {...(item.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
                           className="block hover:text-[#48AD3E] transition-colors"
                         >
                           {line}
@@ -174,15 +181,15 @@ const Contacts = () => {
 
       {/* ================= 3. FULL-WIDTH GOOGLE MAP SECTION ================= */}
       <section className="relative w-full h-95 sm:h-112.5 lg:h-120 bg-[#F7F4EB] border-y border-slate-200/70">
-  <iframe
-    title="Natures Dairy Green Road Location"
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.9024!2d90.3873717!3d23.7526131!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8a4e9051ee9%3A0xc87a26d7f740be54!2sNatures%20Dairy%2C%20147%2FD%20Green%20Rd%2C%20Dhaka%201215!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
-    className="w-full h-full border-0 filter contrast-[1.02]"
-    allowFullScreen=""
-    loading="lazy"
-    referrerPolicy="no-referrer-when-downgrade"
-  />
-</section>
+        <iframe
+          title="Natures Dairy Green Road Location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.9024!2d90.3873717!3d23.7526131!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8a4e9051ee9%3A0xc87a26d7f740be54!2sNatures%20Dairy%2C%20147%2FD%20Green%20Rd%2C%20Dhaka%201215!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
+          className="w-full h-full border-0 filter contrast-[1.02]"
+          allowFullScreen=""
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </section>
 
       {/* ================= 4. CENTERED SEND MESSAGE FORM ================= */}
       <section className="w-full py-20 sm:py-28 bg-white">
