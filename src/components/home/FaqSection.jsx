@@ -416,7 +416,7 @@ const FaqSection = () => {
                             }}
                             className="overflow-hidden"
                           >
-                            <div className="border-t border-[#48AD3E]/15 px-5 pb-5 pt-4 sm:pl-[4.75rem] sm:pr-6">
+                            <div className="border-t border-[#48AD3E]/15 px-5 pb-5 pt-4 sm:pl-19 sm:pr-6">
                               <motion.p
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}

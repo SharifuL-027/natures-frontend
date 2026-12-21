@@ -103,208 +103,208 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="w-full sticky top-0 z-50 shadow-sm">
-        {/* ================= TOP INFO BAR ================= */}
-        <div className="bg-[#1F2A8C] text-white text-[13px] py-2.5 px-4 sm:px-6 lg:px-10">
-          <div className="max-w-360 mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-4 sm:gap-7">
-              <a
-                href="mailto:support@naturesdairy.com"
-                className="flex items-center gap-2 hover:text-[#68D35E] transition-colors"
-              >
-                <Mail className="w-4 h-4 text-[#48AD3E] shrink-0" />
-                <span>support@naturesdairy.com</span>
-              </a>
+      {/* ================= TOP INFO BAR (scrolls out of view naturally) ================= */}
+      <div className="w-full bg-[#1F2A8C] text-white text-[11px] sm:text-[13px] py-2 sm:py-2.5 px-3.5 sm:px-6 lg:px-10">
+        <div className="max-w-360 mx-auto flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-6 lg:gap-7 min-w-0">
+            <a
+              href="mailto:support@naturesdairy.com"
+              className="flex items-center gap-1.5 sm:gap-2 min-w-0 hover:text-[#68D35E] transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#48AD3E] shrink-0" />
+              <span className="truncate">support@naturesdairy.com</span>
+            </a>
 
-              <div className="hidden md:flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#48AD3E] shrink-0" />
-                <span>147/D Green Road, Dhaka, Bangladesh</span>
-              </div>
-
-              <a
-                href="tel:+8801332544429"
-                className="hidden sm:flex items-center gap-2 hover:text-[#68D35E] transition-colors"
-              >
-                <Phone className="w-4 h-4 text-[#48AD3E] shrink-0" />
-                <span>+8801332-544429</span>
-              </a>
+            <div className="hidden lg:flex items-center gap-2 whitespace-nowrap">
+              <MapPin className="w-4 h-4 text-[#48AD3E] shrink-0" />
+              <span>147/D Green Road, Dhaka, Bangladesh</span>
             </div>
 
-            <div className="flex items-center gap-3.5 ml-auto">
-              <span className="font-medium text-white/95">Follow us</span>
-              <span className="w-4 h-px bg-white/60 inline-block"></span>
-              <div className="flex items-center gap-3 text-[#48AD3E]">
-                {socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={s.label}
-                    className="hover:text-white transition-colors"
-                  >
-                    <svg className={`${s.size} fill-current`} viewBox="0 0 24 24">
-                      <path d={s.d} />
-                    </svg>
-                  </a>
-                ))}
-              </div>
+            <a
+              href="tel:+8801332544429"
+              className="hidden sm:flex items-center gap-2 whitespace-nowrap hover:text-[#68D35E] transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#48AD3E] shrink-0" />
+              <span>+8801332-544429</span>
+            </a>
+          </div>
+
+          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+            <span className="hidden sm:inline font-medium text-white/95 whitespace-nowrap">
+              Follow us
+            </span>
+            <span className="hidden sm:inline-block w-4 h-px bg-white/60"></span>
+            <div className="flex items-center gap-2.5 sm:gap-3 text-[#48AD3E]">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  className="hover:text-white transition-colors"
+                >
+                  <svg className={`${s.size} fill-current`} viewBox="0 0 24 24">
+                    <path d={s.d} />
+                  </svg>
+                </a>
+              ))}
             </div>
           </div>
         </div>
+      </div>
 
-        {/* ================= MAIN WHITE NAVBAR ================= */}
-        <div className="bg-white border-b border-emerald-100/80">
-          <nav className="max-w-360 mx-auto px-4 sm:px-6 lg:px-10 h-20 sm:h-24 flex items-center justify-between">
-            {/* Logo */}
-            <Link to="/" className="flex items-center group">
-              <img
-                src="https://res.cloudinary.com/kpuio2i4/image/upload/v1795672744/PNG_01_s1fvuu.png"
-                alt="Natures Live Stock"
-                className="h-14 md:h-20 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-              />
+      {/* ================= MAIN STICKY WHITE NAVBAR ================= */}
+      <header className="w-full sticky top-0 z-50 bg-white border-b border-emerald-100/80 shadow-sm">
+        <nav className="max-w-360 mx-auto px-4 sm:px-6 lg:px-10 h-20 sm:h-24 flex items-center justify-between">
+          {/* Logo */}
+          <Link to="/" className="flex items-center group">
+            <img
+              src="https://res.cloudinary.com/kpuio2i4/image/upload/v1795672744/PNG_01_s1fvuu.png"
+              alt="Natures Live Stock"
+              className="h-14 md:h-20 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            />
+          </Link>
+
+          {/* Desktop links */}
+          <div className="hidden lg:flex items-center gap-8">
+            {navItems.map((item) => (
+              <div key={item.name} className="relative group py-2">
+                <NavLink
+                  to={item.path}
+                  end={item.path === "/"}
+                  className={({ isActive }) =>
+                    `flex items-center gap-1 text-[15px] font-bold transition-colors ${
+                      isActive
+                        ? "text-[#48AD3E]"
+                        : "text-[#1F2A8C] hover:text-[#48AD3E]"
+                    }`
+                  }
+                >
+                  <span>{item.name}</span>
+                  {item.hasChevron && (
+                    <ChevronRight className="w-3.5 h-3.5 text-[#48AD3E] stroke-[2.5] transition-transform duration-200 group-hover:rotate-90" />
+                  )}
+                </NavLink>
+
+                {item.subMenu && (
+                  <div className="absolute left-0 top-full pt-2 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <div className="bg-white rounded-lg shadow-lg border border-emerald-100 py-2">
+                      {item.subMenu.map((sub) => (
+                        <Link
+                          key={sub.name}
+                          to={sub.path}
+                          className="block px-4 py-2.5 text-sm font-semibold text-[#1F2A8C] hover:bg-emerald-50/70 hover:text-[#48AD3E] transition-colors"
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Right: search, account, cart, mobile menu trigger */}
+          <div className="flex items-center gap-3.5 sm:gap-5">
+            <button
+              onClick={() => setIsSearchOpen(!isSearchOpen)}
+              aria-label="Search products"
+              className="flex items-center justify-center w-10 h-10 rounded-full text-[#1F2A8C] hover:bg-[#F7F4EB] hover:text-[#48AD3E] transition-colors cursor-pointer"
+            >
+              <Search className="w-5 h-5 stroke-[2.2]" />
+            </button>
+
+            {/* Desktop Account Links */}
+            {user ? (
+              <div className="hidden sm:flex items-center gap-4 text-sm font-bold">
+                {user.role === "admin" && (
+                  <Link to="/admin" className="text-[#48AD3E] hover:underline">
+                    Admin
+                  </Link>
+                )}
+                <Link
+                  to="/account"
+                  className="text-[#1F2A8C] hover:text-[#48AD3E] transition-colors"
+                >
+                  My account
+                </Link>
+                <span className="text-[#1F2A8C]">
+                  Hi, {user.name?.split(" ")[0]}
+                </span>
+                <button
+                  onClick={onLogout}
+                  className="text-[#1F2A8C] hover:text-[#48AD3E] transition-colors cursor-pointer"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <>
+                {/* Guests only: track an order without logging in */}
+                <Link
+                  to="/track-order"
+                  className="hidden sm:inline text-sm font-bold text-[#1F2A8C] hover:text-[#48AD3E] transition-colors"
+                >
+                  Track order
+                </Link>
+                <Link
+                  to="/login"
+                  aria-label="Login"
+                  className="flex items-center justify-center w-10 h-10 rounded-full text-[#1F2A8C] hover:bg-[#F7F4EB] hover:text-[#48AD3E] transition-colors"
+                >
+                  <User className="w-5 h-5 stroke-[2.2]" />
+                </Link>
+              </>
+            )}
+
+            {/* Upgraded Cart Icon Button with Floating Counter Badge */}
+            <Link
+              to="/cart"
+              aria-label="Shopping Cart"
+              className="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#F7F4EB] text-[#1F2A8C] hover:bg-[#48AD3E] hover:text-white transition-all duration-200 group shadow-2xs"
+            >
+              <ShoppingCart className="w-[19px] h-[19px] stroke-[2.2] transition-transform duration-200 group-hover:scale-105" />
+              <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-[#48AD3E] group-hover:bg-[#1F2A8C] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white transition-colors">
+                {cartCount}
+              </span>
             </Link>
 
-            {/* Desktop links */}
-            <div className="hidden lg:flex items-center gap-8">
-              {navItems.map((item) => (
-                <div key={item.name} className="relative group py-2">
-                  <NavLink
-                    to={item.path}
-                    end={item.path === "/"}
-                    className={({ isActive }) =>
-                      `flex items-center gap-1 text-[15px] font-bold transition-colors ${
-                        isActive
-                          ? "text-[#48AD3E]"
-                          : "text-[#1F2A8C] hover:text-[#48AD3E]"
-                      }`
-                    }
-                  >
-                    <span>{item.name}</span>
-                    {item.hasChevron && (
-                      <ChevronRight className="w-3.5 h-3.5 text-[#48AD3E] stroke-[2.5] transition-transform duration-200 group-hover:rotate-90" />
-                    )}
-                  </NavLink>
+            <button
+              onClick={() => setIsMobileMenuOpen(true)}
+              aria-label="Open Full Menu"
+              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-[#F7F4EB] text-[#1F2A8C] hover:bg-[#48AD3E] hover:text-white transition-colors cursor-pointer"
+            >
+              <Menu className="w-5 h-5 stroke-[2.2]" />
+            </button>
+          </div>
+        </nav>
 
-                  {item.subMenu && (
-                    <div className="absolute left-0 top-full pt-2 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                      <div className="bg-white rounded-lg shadow-lg border border-emerald-100 py-2">
-                        {item.subMenu.map((sub) => (
-                          <Link
-                            key={sub.name}
-                            to={sub.path}
-                            className="block px-4 py-2.5 text-sm font-semibold text-[#1F2A8C] hover:bg-emerald-50/70 hover:text-[#48AD3E] transition-colors"
-                          >
-                            {sub.name}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {/* Right: search, account, cart, mobile menu trigger */}
-            <div className="flex items-center gap-3.5 sm:gap-5">
+        {/* Desktop / Quick Search bar */}
+        {isSearchOpen && (
+          <div className="border-t border-emerald-100 bg-emerald-50/40 px-4 sm:px-8 lg:px-12 py-3">
+            <form
+              onSubmit={onSearch}
+              className="max-w-3xl mx-auto flex items-center gap-2"
+            >
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search fresh milk, desi ghee, yogurt, paneer..."
+                className="w-full px-4 py-2 rounded-lg border border-emerald-200 bg-white text-sm text-[#1F2A8C] focus:outline-none focus:border-[#48AD3E]"
+                autoFocus
+              />
               <button
-                onClick={() => setIsSearchOpen(!isSearchOpen)}
-                aria-label="Search products"
-                className="flex items-center justify-center w-10 h-10 rounded-full text-[#1F2A8C] hover:bg-[#F7F4EB] hover:text-[#48AD3E] transition-colors cursor-pointer"
+                type="submit"
+                className="px-5 py-2 rounded-lg bg-[#48AD3E] text-white text-sm font-semibold hover:bg-[#3d9634] transition-colors cursor-pointer"
               >
-                <Search className="w-5 h-5 stroke-[2.2]" />
+                Search
               </button>
-
-              {/* Desktop Account Links */}
-              {user ? (
-                <div className="hidden sm:flex items-center gap-4 text-sm font-bold">
-                  {user.role === "admin" && (
-                    <Link to="/admin" className="text-[#48AD3E] hover:underline">
-                      Admin
-                    </Link>
-                  )}
-                  <Link
-                    to="/account"
-                    className="text-[#1F2A8C] hover:text-[#48AD3E] transition-colors"
-                  >
-                    My account
-                  </Link>
-                  <span className="text-[#1F2A8C]">
-                    Hi, {user.name?.split(" ")[0]}
-                  </span>
-                  <button
-                    onClick={onLogout}
-                    className="text-[#1F2A8C] hover:text-[#48AD3E] transition-colors cursor-pointer"
-                  >
-                    Logout
-                  </button>
-                </div>
-              ) : (
-                <>
-                  {/* Guests only: track an order without logging in */}
-                  <Link
-                    to="/track-order"
-                    className="hidden sm:inline text-sm font-bold text-[#1F2A8C] hover:text-[#48AD3E] transition-colors"
-                  >
-                    Track order
-                  </Link>
-                  <Link
-                    to="/login"
-                    aria-label="Login"
-                    className="flex items-center justify-center w-10 h-10 rounded-full text-[#1F2A8C] hover:bg-[#F7F4EB] hover:text-[#48AD3E] transition-colors"
-                  >
-                    <User className="w-5 h-5 stroke-[2.2]" />
-                  </Link>
-                </>
-              )}
-
-              {/* Upgraded Cart Icon Button with Floating Counter Badge */}
-              <Link
-                to="/cart"
-                aria-label="Shopping Cart"
-                className="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#F7F4EB] text-[#1F2A8C] hover:bg-[#48AD3E] hover:text-white transition-all duration-200 group shadow-2xs"
-              >
-                <ShoppingCart className="w-[19px] h-[19px] stroke-[2.2] transition-transform duration-200 group-hover:scale-105" />
-                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-[#48AD3E] group-hover:bg-[#1F2A8C] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white transition-colors">
-                  {cartCount}
-                </span>
-              </Link>
-
-              <button
-                onClick={() => setIsMobileMenuOpen(true)}
-                aria-label="Open Full Menu"
-                className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-[#F7F4EB] text-[#1F2A8C] hover:bg-[#48AD3E] hover:text-white transition-colors cursor-pointer"
-              >
-                <Menu className="w-5 h-5 stroke-[2.2]" />
-              </button>
-            </div>
-          </nav>
-
-          {/* Desktop / Quick Search bar */}
-          {isSearchOpen && (
-            <div className="border-t border-emerald-100 bg-emerald-50/40 px-4 sm:px-8 lg:px-12 py-3">
-              <form
-                onSubmit={onSearch}
-                className="max-w-3xl mx-auto flex items-center gap-2"
-              >
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search fresh milk, desi ghee, yogurt, paneer..."
-                  className="w-full px-4 py-2 rounded-lg border border-emerald-200 bg-white text-sm text-[#1F2A8C] focus:outline-none focus:border-[#48AD3E]"
-                  autoFocus
-                />
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-lg bg-[#48AD3E] text-white text-sm font-semibold hover:bg-[#3d9634] transition-colors cursor-pointer"
-                >
-                  Search
-                </button>
-              </form>
-            </div>
-          )}
-        </div>
+            </form>
+          </div>
+        )}
       </header>
 
       {/* ================= FULL-PAGE MOBILE MENU OVERLAY ================= */}
