@@ -57,3 +57,12 @@ export const adminSettingsApi = {
   // body: { insideDhakaCharge, outsideDhakaCharge, freeDeliveryAbove }
   updateShipping: (body) => data(api.put("/settings/shipping", body)),
 };
+
+export const adminBlogApi = {
+  // params: { q, status: "published" | "draft", page, limit }
+  list: (params) => data(api.get("/blog/admin/all", { params })),
+  get: (id) => data(api.get(`/blog/admin/${id}`)),
+  create: (body) => data(api.post("/blog", body)),
+  update: (id, body) => data(api.put(`/blog/${id}`, body)),
+  remove: (id) => data(api.delete(`/blog/${id}`)),
+};

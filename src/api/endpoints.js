@@ -79,4 +79,10 @@ export const invoiceApi = {
   get: (id) => data(api.get(`/invoices/${id}`)),
 };
 
+export const blogApi = {
+  // params: { q, page, limit }
+  list: (params) => data(api.get("/blog", { params })),
+  get: (slug) => data(api.get(`/blog/${slug}`)), // { post, related }
+};
+
 // Admin APIs (products, orders, invoices) will be added when the admin panel is built.
