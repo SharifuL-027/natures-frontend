@@ -288,11 +288,14 @@ const BlogListView = () => {
     placeholderData: keepPreviousData,
   });
 
+  const featured = data?.featured;
   const posts = data?.posts || [];
   const pagination = data?.pagination;
-  const showFeatured = page === 1 && posts.length > 0;
-  const featuredPost = showFeatured ? posts[0] : null;
-  const gridPosts = showFeatured ? posts.slice(1) : posts;
+  const featuredPost = page === 1 ? featured : null;
+  const gridPosts = featuredPost
+    ? posts.filter((p) => p._id !== featuredPost._id)
+    : posts;
+  const hasAnyPosts = Boolean(featuredPost) || gridPosts.length > 0;
 
   const goToPage = (p) => {
     setPage(p);
@@ -366,7 +369,7 @@ const BlogListView = () => {
           {isPending ? (
             <div className="space-y-8">
               <div className="grid overflow-hidden rounded-[10px] border border-slate-200 bg-white lg:grid-cols-12">
-                <div className="aspect-[16/10] lg:col-span-7 animate-pulse bg-slate-100" />
+                <div className="aspect-16/10 lg:col-span-7 animate-pulse bg-slate-100" />
                 <div className="space-y-4 p-8 lg:col-span-5">
                   <div className="h-4 w-1/3 animate-pulse rounded-[10px] bg-slate-100" />
                   <div className="h-8 w-5/6 animate-pulse rounded-[10px] bg-slate-100" />
@@ -380,7 +383,7 @@ const BlogListView = () => {
                 ))}
               </div>
             </div>
-          ) : posts.length === 0 && !error ? (
+          ) : !hasAnyPosts && !error ? (
             <div className="mx-auto max-w-md rounded-[10px] border border-[#48AD3E]/20 bg-[#F7F4EB]/50 p-10 text-center">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-[10px] bg-white text-[#48AD3E] shadow-xs">
                 <BookOpen className="h-6 w-6" />
@@ -399,7 +402,7 @@ const BlogListView = () => {
             </div>
           ) : (
             <div className={`transition-opacity duration-200 ${isFetching ? "opacity-70" : "opacity-100"}`}>
-              {/* Featured Lead Post on Page 1 */}
+              {/* Admin-picked Featured Post on Page 1 */}
               {featuredPost && <FeaturedBlogCard post={featuredPost} />}
 
               {/* Post Grid */}
@@ -407,7 +410,7 @@ const BlogListView = () => {
                 <>
                   <div className="mb-6 flex items-center justify-between border-b border-slate-200/80 pb-3.5">
                     <h2 className="text-xl sm:text-2xl outfit-bold text-[#1F2A8C]">
-                      {showFeatured ? "Latest articles" : `Articles · Page ${page}`}
+                      {page === 1 ? "Latest articles" : `Articles · Page ${page}`}
                     </h2>
                     {pagination?.total > 0 && (
                       <span className="rounded-[10px] border border-[#48AD3E]/20 bg-[#F7F4EB] px-3 py-1 text-xs font-bold text-[#1F2A8C]">
@@ -456,7 +459,7 @@ const BlogListView = () => {
                     type="button"
                     onClick={() => goToPage(num)}
                     aria-current={num === pagination.page ? "page" : undefined}
-                    className={`h-10 min-w-[40px] rounded-[10px] border px-3 font-bold transition cursor-pointer ${
+                    className={`h-10 min-w-10 rounded-[10px] border px-3 font-bold transition cursor-pointer ${
                       num === pagination.page
                         ? "border-[#48AD3E] bg-[#48AD3E] text-white shadow-sm shadow-[#48AD3E]/25"
                         : "border-slate-200 bg-white text-[#1F2A8C] hover:border-[#48AD3E] hover:text-[#48AD3E]"
@@ -571,12 +574,12 @@ const BlogPostView = () => {
 
   if (isPending) {
     return (
-      <div className="min-h-[75vh] bg-gradient-to-b from-[#F7F4EB]/70 to-white py-12">
+      <div className="min-h-[75vh] bg-linear-to-b from-[#F7F4EB]/70 to-white py-12">
         <div className="mx-auto max-w-4xl space-y-6 px-4 sm:px-6">
           <div className="h-9 w-52 animate-pulse rounded-[10px] bg-white" />
           <div className="h-12 w-4/5 animate-pulse rounded-[10px] bg-white" />
           <div className="h-5 w-1/2 animate-pulse rounded-[10px] bg-white" />
-          <div className="aspect-[16/9] w-full animate-pulse rounded-[10px] bg-white" />
+          <div className="aspect-video w-full animate-pulse rounded-[10px] bg-white" />
           <div className="mx-auto max-w-3xl space-y-3 pt-4">
             <div className="h-4 w-full animate-pulse rounded-[10px] bg-slate-100" />
             <div className="h-4 w-5/6 animate-pulse rounded-[10px] bg-slate-100" />
@@ -616,7 +619,7 @@ const BlogPostView = () => {
   const readTime = getReadTime(post);
 
   return (
-    <div className="relative w-full bg-gradient-to-b from-[#F7F4EB]/75 via-[#F7F4EB]/25 to-white pb-20 pt-8 sm:pt-11">
+    <div className="relative w-full bg-linear-to-b from-[#F7F4EB]/75 via-[#F7F4EB]/25 to-white pb-20 pt-8 sm:pt-11">
       <ReadingProgressBar />
 
       {/* Article Header & Hero Image */}
@@ -634,7 +637,7 @@ const BlogPostView = () => {
             Blog
           </Link>
           <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#48AD3E]" />
-          <span className="max-w-[220px] sm:max-w-[340px] truncate font-bold text-[#1F2A8C]">
+          <span className="max-w-55 sm:max-w-85 truncate font-bold text-[#1F2A8C]">
             {post.title}
           </span>
         </nav>
@@ -715,7 +718,7 @@ const BlogPostView = () => {
             <img
               src={post.coverImage.url}
               alt={post.title}
-              className="aspect-[16/9] w-full object-cover"
+              className="aspect-video w-full object-cover"
             />
           </motion.div>
         )}

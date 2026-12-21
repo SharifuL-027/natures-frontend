@@ -34,7 +34,7 @@ const splashVariants = {
 
 const PromiseSection = () => {
   return (
-    <section className="relative w-full overflow-hidden bg-[#F7F4EB] pt-20 sm:pt-24 pb-32 sm:pb-40 lg:pb-44">
+    <section className="relative w-full overflow-hidden bg-white pt-20 sm:pt-24 pb-32 sm:pb-40 lg:pb-44">
       {/* ================= BOTTOM-RISING MILK SPLASH PNG LAYER (z-0) ================= */}
       <motion.div
         initial="hidden"

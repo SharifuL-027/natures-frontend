@@ -20,6 +20,7 @@ import {
   RotateCcw,
   Save,
   Search,
+  Star,
   Tag,
   Trash2,
   Upload,
@@ -41,6 +42,7 @@ const emptyForm = {
   author: "Nature's Dairy",
   tags: "",
   isPublished: false,
+  isFeatured: false,
 };
 
 // API post -> form state
@@ -53,6 +55,7 @@ const toForm = (p) => ({
   author: p.author || "",
   tags: (p.tags || []).join(", "),
   isPublished: Boolean(p.isPublished),
+  isFeatured: Boolean(p.isFeatured),
 });
 
 // Form state -> API body
@@ -68,6 +71,7 @@ const toPayload = (f) => ({
     .map((t) => t.trim())
     .filter(Boolean),
   isPublished: f.isPublished,
+  isFeatured: f.isFeatured,
 });
 
 // Safe preview renderer matching the storefront Blog parser (no raw HTML injection)
@@ -189,6 +193,11 @@ const BlogTable = ({ onEdit }) => {
     mutationFn: (p) => adminBlogApi.update(p._id, { isPublished: !p.isPublished }),
     onSuccess: refresh,
   });
+  // Featuring one post un-features the old one (done by the backend)
+  const toggleFeatured = useMutation({
+    mutationFn: (p) => adminBlogApi.update(p._id, { isFeatured: !p.isFeatured }),
+    onSuccess: refresh,
+  });
   const remove = useMutation({
     mutationFn: (p) => adminBlogApi.remove(p._id),
     onSuccess: refresh,
@@ -226,7 +235,7 @@ const BlogTable = ({ onEdit }) => {
           </div>
           <h1 className="mt-1 text-xl font-bold text-[#495057] sm:text-2xl">Blog Management</h1>
           <p className="mt-0.5 text-sm text-[#878A99]">
-            Write, organize, and publish stories for the Nature&apos;s Dairy journal.
+            Write, organize, feature, and publish stories for the Nature&apos;s Dairy journal.
           </p>
         </div>
 
@@ -276,7 +285,11 @@ const BlogTable = ({ onEdit }) => {
           label="Matching Results"
           value={pagination?.total ?? posts.length}
           subtitle={
-            pagination?.pages > 1 ? `Page ${pagination.page} of ${pagination.pages}` : hasFilters ? "Filtered view" : "Showing all"
+            pagination?.pages > 1
+              ? `Page ${pagination.page} of ${pagination.pages}`
+              : hasFilters
+              ? "Filtered view"
+              : "Showing all"
           }
           icon={Layers}
           iconBg="bg-[#299CDB]/10"
@@ -362,15 +375,15 @@ const BlogTable = ({ onEdit }) => {
           </form>
         </div>
 
-        {(error || togglePublish.error || remove.error) && (
+        {(error || togglePublish.error || toggleFeatured.error || remove.error) && (
           <div className="px-4 pt-4 lg:px-5">
-            <ErrorBox error={error || togglePublish.error || remove.error} />
+            <ErrorBox error={error || togglePublish.error || toggleFeatured.error || remove.error} />
           </div>
         )}
 
         {/* Data Table */}
         <div className={`overflow-x-auto transition-opacity ${isFetching && !isPending ? "opacity-75" : "opacity-100"}`}>
-          <table className="w-full min-w-[820px] text-left text-sm">
+          <table className="w-full min-w-[920px] text-left text-sm">
             <thead className="border-b border-[#E9EBEC] bg-[#F3F3F9]/80 text-[11px] font-semibold uppercase tracking-wider text-[#878A99]">
               <tr>
                 <th className="px-5 py-3.5">Post</th>
@@ -403,7 +416,7 @@ const BlogTable = ({ onEdit }) => {
                       <div className="h-4 w-28 rounded bg-[#F3F3F9]" />
                     </td>
                     <td className="px-5 py-4">
-                      <div className="ml-auto h-8 w-44 rounded-lg bg-[#F3F3F9]" />
+                      <div className="ml-auto h-8 w-56 rounded-lg bg-[#F3F3F9]" />
                     </td>
                   </tr>
                 ))}
@@ -447,6 +460,7 @@ const BlogTable = ({ onEdit }) => {
 
               {posts.map((p) => {
                 const isToggling = togglePublish.isPending && togglePublish.variables?._id === p._id;
+                const isFeaturing = toggleFeatured.isPending && toggleFeatured.variables?._id === p._id;
                 const isDeleting = remove.isPending && remove.variables?._id === p._id;
 
                 return (
@@ -465,15 +479,21 @@ const BlogTable = ({ onEdit }) => {
                           </div>
                         )}
                         <div className="min-w-0">
-                          <button
-                            type="button"
-                            onClick={() => onEdit(p._id)}
-                            className="block max-w-xs cursor-pointer truncate text-left font-semibold text-[#495057] transition hover:text-[#405189] lg:max-w-sm"
-                          >
-                            {p.title}
-                          </button>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => onEdit(p._id)}
+                              className="max-w-xs cursor-pointer truncate text-left font-semibold text-[#495057] transition hover:text-[#405189] lg:max-w-sm"
+                            >
+                              {p.title}
+                            </button>
+                            {p.isFeatured && <Badge tone="amber">Featured</Badge>}
+                          </div>
                           <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
                             <span className="truncate font-mono text-[11px] text-[#878A99]">/blog/{p.slug}</span>
+                            {p.isFeatured && !p.isPublished && (
+                              <span className="text-[10px] font-medium text-[#B7791F]">· Publish to show</span>
+                            )}
                             {p.tags?.slice(0, 2).map((tag) => (
                               <span
                                 key={tag}
@@ -544,7 +564,7 @@ const BlogTable = ({ onEdit }) => {
                           title={p.isPublished ? "Move to draft" : "Publish post"}
                           className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition disabled:opacity-50 ${
                             p.isPublished
-                              ? "bg-[#F7B84B]/15 text-[#B7791F] hover:bg-[#F7B84B] hover:text-white"
+                              ? "bg-slate-100 text-[#495057] hover:bg-slate-600 hover:text-white"
                               : "bg-[#0AB39C]/10 text-[#0AB39C] hover:bg-[#0AB39C] hover:text-white"
                           }`}
                         >
@@ -556,6 +576,31 @@ const BlogTable = ({ onEdit }) => {
                             <Globe className="h-3.5 w-3.5" />
                           )}
                           <span>{p.isPublished ? "Unpublish" : "Publish"}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={toggleFeatured.isPending}
+                          onClick={() => toggleFeatured.mutate(p)}
+                          title={
+                            p.isFeatured
+                              ? "Remove from featured"
+                              : p.isPublished
+                              ? "Feature this post first on /blog"
+                              : "Feature this post (must be published to show)"
+                          }
+                          className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition disabled:opacity-50 ${
+                            p.isFeatured
+                              ? "bg-[#F7B84B] text-white hover:bg-[#e5a53a]"
+                              : "bg-[#F7B84B]/15 text-[#B7791F] hover:bg-[#F7B84B] hover:text-white"
+                          }`}
+                        >
+                          {isFeaturing ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Star className={`h-3.5 w-3.5 ${p.isFeatured ? "fill-current" : ""}`} />
+                          )}
+                          <span>{p.isFeatured ? "Unfeature" : "Feature"}</span>
                         </button>
 
                         <button
@@ -694,7 +739,7 @@ const BlogForm = ({ id, onDone }) => {
 
   return (
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
-      {/* ================= STICKY ACTION HEADER ================= */}
+      {/* ================= ACTION HEADER ================= */}
       <div className="flex flex-col gap-3 rounded-xl border border-[#E9EBEC] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(56,65,74,0.08)] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <button
@@ -712,6 +757,7 @@ const BlogForm = ({ id, onDone }) => {
             <Badge tone={form.isPublished ? "green" : "gray"}>
               {form.isPublished ? "Published" : "Draft"}
             </Badge>
+            {form.isFeatured && <Badge tone="amber">Featured</Badge>}
           </div>
         </div>
 
@@ -873,7 +919,8 @@ const BlogForm = ({ id, onDone }) => {
               <h2 className="text-sm font-semibold text-[#495057]">Publishing</h2>
             </div>
 
-            <div className="space-y-4 p-5">
+            <div className="space-y-3.5 p-5">
+              {/* Publish Toggle */}
               <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-[#E9EBEC] bg-[#F3F3F9]/45 p-3.5 transition hover:border-[#0AB39C]/40">
                 <div>
                   <p className="text-sm font-semibold text-[#495057]">Publish post</p>
@@ -894,8 +941,42 @@ const BlogForm = ({ id, onDone }) => {
                 </span>
               </label>
 
+              {/* Featured Toggle */}
+              <label className="flex cursor-pointer items-start justify-between gap-3 rounded-lg border border-[#E9EBEC] bg-[#F3F3F9]/45 p-3.5 transition hover:border-[#F7B84B]/60">
+                <div className="pr-1">
+                  <p className="flex items-center gap-1.5 text-sm font-semibold text-[#495057]">
+                    <Star
+                      className={`h-3.5 w-3.5 ${
+                        form.isFeatured ? "fill-[#F7B84B] text-[#F7B84B]" : "text-[#878A99]"
+                      }`}
+                    />
+                    <span>Featured post</span>
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#878A99]">
+                    Shown first as a big card on the blog page. Only one post can be featured; choosing this removes it from the previous one. It must be published to show.
+                  </p>
+                </div>
+
+                <span className="relative mt-0.5 inline-flex shrink-0 items-center">
+                  <input
+                    type="checkbox"
+                    checked={form.isFeatured}
+                    onChange={(e) => setForm((f) => ({ ...f, isFeatured: e.target.checked }))}
+                    className="peer sr-only"
+                  />
+                  <span className="h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-[#F7B84B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#F7B84B]/40" />
+                  <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-xs transition-transform peer-checked:translate-x-5" />
+                </span>
+              </label>
+
+              {form.isFeatured && !form.isPublished && (
+                <p className="rounded-lg border border-[#F7B84B]/40 bg-[#F7B84B]/10 px-3 py-2 text-xs font-medium text-[#9C6A10]">
+                  Turn on <strong>Publish post</strong> so this featured story appears on <span className="font-mono">/blog</span>.
+                </p>
+              )}
+
               {isEdit && postMeta?.publishedAt && (
-                <div className="flex items-center justify-between text-xs text-[#878A99]">
+                <div className="flex items-center justify-between pt-0.5 text-xs text-[#878A99]">
                   <span>First published</span>
                   <span className="font-medium text-[#495057]">{formatDateTime(postMeta.publishedAt)}</span>
                 </div>

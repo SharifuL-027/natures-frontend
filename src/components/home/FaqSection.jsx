@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   ArrowRight,
   CalendarSync,
@@ -69,8 +69,93 @@ const faqItems = [
   },
 ];
 
+// Soft wave rise with a gentle crest before settling into place
+const waveBlockVariants = {
+  hidden: { opacity: 0, y: 40, x: -12 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: [40, -7, 0],
+    x: [-12, 2, 0],
+    transition: {
+      opacity: { duration: 0.48, delay, ease: "easeOut" },
+      y: { duration: 0.82, delay, times: [0, 0.66, 1], ease: ["easeOut", "easeInOut"] },
+      x: { duration: 0.82, delay, times: [0, 0.66, 1], ease: ["easeOut", "easeInOut"] },
+    },
+  }),
+};
+
+// Staggered wave ripple for category tabs container and labels
+const tabBarVariants = {
+  hidden: { opacity: 0, y: 32 },
+  visible: {
+    opacity: 1,
+    y: [32, -5, 0],
+    transition: {
+      opacity: { duration: 0.42, delay: 0.16, ease: "easeOut" },
+      y: { duration: 0.72, delay: 0.16, times: [0, 0.66, 1], ease: ["easeOut", "easeInOut"] },
+    },
+  },
+};
+
+const tabLabelVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: (idx = 0) => ({
+    opacity: 1,
+    y: [12, -3, 0],
+    transition: {
+      opacity: { duration: 0.35, delay: 0.24 + idx * 0.06, ease: "easeOut" },
+      y: {
+        duration: 0.52,
+        delay: 0.24 + idx * 0.06,
+        times: [0, 0.65, 1],
+        ease: ["easeOut", "easeInOut"],
+      },
+    },
+  }),
+};
+
+// Flowing one-by-one wave for each FAQ accordion block
+const faqCardVariants = {
+  hidden: { opacity: 0, y: 46, scale: 0.975 },
+  visible: ({ index, baseDelay }) => {
+    const delay = baseDelay + index * 0.095;
+    return {
+      opacity: 1,
+      y: [46, -8, 0],
+      scale: [0.975, 1.008, 1],
+      transition: {
+        opacity: { duration: 0.44, delay, ease: "easeOut" },
+        y: { duration: 0.8, delay, times: [0, 0.65, 1], ease: ["easeOut", "easeInOut"] },
+        scale: { duration: 0.8, delay, times: [0, 0.65, 1], ease: ["easeOut", "easeInOut"] },
+      },
+    };
+  },
+  exit: {
+    opacity: 0,
+    y: -12,
+    transition: { duration: 0.16, ease: "easeIn" },
+  },
+};
+
+const faqListVariants = {
+  hidden: {},
+  visible: {},
+  exit: {
+    opacity: 0,
+    transition: { duration: 0.18, ease: "easeIn" },
+  },
+};
+
 const FaqSection = () => {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, {
+    once: true,
+    amount: 0.1,
+    margin: "0px 0px -80px 0px",
+  });
+
   const [activeCategory, setActiveCategory] = useState("All");
+  const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
   const [openId, setOpenId] = useState(faqItems[0].id);
 
   const visibleFaqs =
@@ -79,6 +164,8 @@ const FaqSection = () => {
       : faqItems.filter((item) => item.category === activeCategory);
 
   const handleCategoryChange = (category) => {
+    if (category === activeCategory) return;
+    setHasSwitchedTab(true);
     setActiveCategory(category);
     const nextItems =
       category === "All"
@@ -94,6 +181,7 @@ const FaqSection = () => {
   return (
     <section
       id="faq"
+      ref={sectionRef}
       className="relative w-full overflow-hidden bg-white py-20 sm:py-28"
     >
       {/* Subtle Ambient Brand Accents */}
@@ -103,39 +191,69 @@ const FaqSection = () => {
       <div className="relative z-10 mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* ================= LEFT COLUMN: HEADER & SUPPORT CARD ================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4 lg:sticky lg:top-28"
-          >
-            <div className="inline-flex items-center gap-2 rounded-[10px] border border-[#48AD3E]/25 bg-[#F7F4EB] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#48AD3E]">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <motion.div
+              custom={0}
+              variants={waveBlockVariants}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              className="inline-flex items-center gap-2 rounded-[10px] border border-[#48AD3E]/25 bg-[#F7F4EB] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#48AD3E]"
+            >
               <HelpCircle className="h-3.5 w-3.5" />
               <span>Common Questions</span>
-            </div>
+            </motion.div>
 
-            <h2 className="mt-4 text-3xl sm:text-4xl outfit-bold leading-[1.15] tracking-tight text-[#1F2A8C]">
+            <motion.h2
+              custom={0.12}
+              variants={waveBlockVariants}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              className="mt-4 text-3xl sm:text-4xl outfit-bold leading-[1.15] tracking-tight text-[#1F2A8C]"
+            >
               Frequently Asked{" "}
               <span className="text-[#48AD3E]">Questions</span>
-            </h2>
+            </motion.h2>
 
-            <p className="mt-3.5 text-sm sm:text-[15px] leading-relaxed text-slate-600 dm-medium">
+            <motion.p
+              custom={0.24}
+              variants={waveBlockVariants}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              className="mt-3.5 text-sm sm:text-[15px] leading-relaxed text-slate-600 dm-medium"
+            >
               Everything you need to know about our pure cow milk, flexible
               monthly plans, pause rules, and doorstep delivery.
-            </p>
+            </motion.p>
 
             {/* Support CTA Box */}
-            <div className="mt-7 rounded-[10px] border border-[#48AD3E]/20 bg-[#F7F4EB] p-5">
-              <p className="text-base outfit-bold text-[#1F2A8C]">
+            <motion.div
+              custom={0.36}
+              variants={waveBlockVariants}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              className="mt-7 rounded-[10px] border border-[#48AD3E]/20 bg-[#F7F4EB] p-5"
+            >
+              <motion.p
+                custom={0.48}
+                variants={waveBlockVariants}
+                className="text-base outfit-bold text-[#1F2A8C]"
+              >
                 Still have a question?
-              </p>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dm-medium">
+              </motion.p>
+              <motion.p
+                custom={0.56}
+                variants={waveBlockVariants}
+                className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dm-medium"
+              >
                 Reach out to our team for delivery zone checks, bulk orders, or
                 subscription help.
-              </p>
+              </motion.p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <motion.div
+                custom={0.64}
+                variants={waveBlockVariants}
+                className="mt-4 flex flex-wrap items-center gap-2.5"
+              >
                 <Link
                   to="/contacts"
                   className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-[10px] bg-[#48AD3E] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm shadow-[#48AD3E]/20 transition-colors"
@@ -152,25 +270,22 @@ const FaqSection = () => {
                   <CalendarSync className="h-3.5 w-3.5" />
                   <span>Milk plan</span>
                 </Link>
-              </div>
-            </div>
-          </motion.div>
+              </motion.div>
+            </motion.div>
+          </div>
 
           {/* ================= RIGHT COLUMN: FILTER TABS & ACCORDION ================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-8"
-          >
+          <div className="lg:col-span-8">
             {/* Category Filter Tabs with Sliding layoutId Background */}
-            <div
+            <motion.div
+              variants={tabBarVariants}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
               role="tablist"
               aria-label="FAQ categories"
               className="mb-6 flex flex-wrap gap-2 rounded-[10px] border border-slate-200 bg-[#F7F4EB]/70 p-1.5"
             >
-              {CATEGORIES.map((category) => {
+              {CATEGORIES.map((category, idx) => {
                 const isActive = activeCategory === category;
                 return (
                   <button
@@ -196,20 +311,26 @@ const FaqSection = () => {
                         className="absolute inset-0 rounded-[10px] bg-[#48AD3E] shadow-sm shadow-[#48AD3E]/25"
                       />
                     )}
-                    <span className="relative z-10">{category}</span>
+                    <motion.span
+                      custom={idx}
+                      variants={tabLabelVariants}
+                      className="relative z-10 inline-block"
+                    >
+                      {category}
+                    </motion.span>
                   </button>
                 );
               })}
-            </div>
+            </motion.div>
 
-            {/* Accordion Stack (single key per category switch to prevent flicker) */}
+            {/* Accordion Stack (each card ripples in one by one) */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeCategory}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                variants={faqListVariants}
+                initial="hidden"
+                animate={isInView ? "visible" : "hidden"}
+                exit="exit"
                 className="space-y-3"
               >
                 {visibleFaqs.map((item, idx) => {
@@ -219,8 +340,13 @@ const FaqSection = () => {
                   const triggerId = `faq-trigger-${item.id}`;
 
                   return (
-                    <div
+                    <motion.div
                       key={item.id}
+                      custom={{
+                        index: idx,
+                        baseDelay: hasSwitchedTab ? 0 : 0.26,
+                      }}
+                      variants={faqCardVariants}
                       className={`overflow-hidden rounded-[10px] border transition-colors duration-300 ${
                         isOpen
                           ? "border-[#48AD3E]/50 bg-[#F7F4EB]/75 shadow-[0_10px_28px_rgba(31,42,140,0.05)]"
@@ -291,19 +417,24 @@ const FaqSection = () => {
                             className="overflow-hidden"
                           >
                             <div className="border-t border-[#48AD3E]/15 px-5 pb-5 pt-4 sm:pl-[4.75rem] sm:pr-6">
-                              <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dm-medium">
+                              <motion.p
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.28, delay: 0.08, ease: "easeOut" }}
+                                className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dm-medium"
+                              >
                                 {item.answer}
-                              </p>
+                              </motion.p>
                             </div>
                           </motion.div>
                         )}
                       </AnimatePresence>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </motion.div>
             </AnimatePresence>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
