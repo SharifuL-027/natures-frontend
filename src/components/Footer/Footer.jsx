@@ -339,7 +339,7 @@ const Footer = () => {
           </div>
 
           {/* Solid Darker Navy Fill underneath wave for mobile wrapping */}
-          <div className="absolute inset-0 top-12 bg-[#161F6D] -z-0" />
+          <div className="absolute inset-0 top-12 bg-[#161F6D] z-0" />
         </motion.div>
 
         {/* Copyright Text */}
