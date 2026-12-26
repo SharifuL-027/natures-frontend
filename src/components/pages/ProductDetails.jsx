@@ -13,7 +13,7 @@ import {
   Plus,
   AlertCircle,
   ShieldCheck,
-  Sunrise,
+  Sun,
   Droplets,
   Sparkles,
   ZoomIn,
@@ -285,9 +285,9 @@ const ProductDetails = () => {
                   </p>
                 </div>
                 <div className="rounded-[10px] border border-emerald-100/70 bg-[#F7F4EB]/50 p-3">
-                  <Sunrise className="mx-auto h-5 w-5 text-[#48AD3E]" />
+                  <Sun className="mx-auto h-5 w-5 text-[#48AD3E]" />
                   <p className="mt-1.5 text-[11px] font-bold leading-tight text-[#1F2A8C]">
-                    Morning Delivery
+                    Mid-day Delivery
                   </p>
                 </div>
                 <div className="rounded-[10px] border border-emerald-100/70 bg-[#F7F4EB]/50 p-3">
@@ -501,7 +501,7 @@ const ProductDetails = () => {
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-base sm:text-lg outfit-bold text-[#1F2A8C]">
-                        Get it delivered every morning
+                        Get it delivered fresh every day
                       </p>
                       {product.subscriptionDiscountPercent > 0 && (
                         <span className="rounded-[10px] bg-[#48AD3E] px-2.5 py-0.5 text-[11px] font-bold text-white">

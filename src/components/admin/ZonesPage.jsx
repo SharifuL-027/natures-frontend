@@ -14,8 +14,9 @@ import {
 import { adminZoneApi } from "../../api/admin";
 import { Badge, ErrorBox, Field, Modal, inputClass } from "../admin/adminUi";
 
+// "mid_day" is the key stored in the database (label() shows it as "Mid day")
 const SLOT_DEFAULTS = {
-  morning: { enabled: true, window: "6:00 AM - 8:00 AM", cutoffTime: "22:00" },
+  mid_day: { enabled: true, window: "12:00 PM - 2:00 PM", cutoffTime: "22:00" },
   evening: { enabled: false, window: "5:00 PM - 7:00 PM", cutoffTime: "14:00" },
 };
 
@@ -25,7 +26,7 @@ const emptyForm = {
   areas: "",
   subscriptionDeliveryCharge: "0",
   slots: {
-    morning: { ...SLOT_DEFAULTS.morning },
+    mid_day: { ...SLOT_DEFAULTS.mid_day },
     evening: { ...SLOT_DEFAULTS.evening },
   },
   isActive: true,
@@ -43,7 +44,7 @@ const toForm = (z) => ({
   areas: (z.areas || []).join("\n"),
   subscriptionDeliveryCharge: String(z.subscriptionDeliveryCharge ?? 0),
   slots: {
-    morning: slotToForm(z.slots?.morning, "morning"),
+    mid_day: slotToForm(z.slots?.mid_day, "mid_day"),
     evening: slotToForm(z.slots?.evening, "evening"),
   },
   isActive: z.isActive !== false,
@@ -64,7 +65,7 @@ const toPayload = (f) => ({
     .filter(Boolean),
   subscriptionDeliveryCharge: Number(f.subscriptionDeliveryCharge || 0),
   slots: {
-    morning: slotPayload(f.slots.morning),
+    mid_day: slotPayload(f.slots.mid_day),
     evening: slotPayload(f.slots.evening),
   },
   isActive: f.isActive,
@@ -89,7 +90,7 @@ const SlotFields = ({ title, value, onChange }) => (
           <input
             value={value.window}
             onChange={(e) => onChange({ window: e.target.value })}
-            placeholder="e.g. 6:00 AM - 8:00 AM"
+            placeholder="e.g. 12:00 PM - 2:00 PM"
             className={inputClass}
           />
         </Field>
@@ -195,9 +196,9 @@ const ZoneForm = ({ zone, onClose }) => {
 
         <div className="space-y-3">
           <SlotFields
-            title="Morning"
-            value={form.slots.morning}
-            onChange={(p) => setSlot("morning", p)}
+            title="Mid day"
+            value={form.slots.mid_day}
+            onChange={(p) => setSlot("mid_day", p)}
           />
           <SlotFields
             title="Evening"
@@ -238,10 +239,12 @@ const ZoneForm = ({ zone, onClose }) => {
   );
 };
 
+const SLOT_TITLES = { mid_day: "Mid day", evening: "Evening" };
+
 const slotSummary = (slots) =>
-  ["morning", "evening"]
+  ["mid_day", "evening"]
     .filter((s) => slots?.[s]?.enabled)
-    .map((s) => `${s[0].toUpperCase()}${s.slice(1)} (cutoff ${slots[s].cutoffTime})`)
+    .map((s) => `${SLOT_TITLES[s]} (cutoff ${slots[s].cutoffTime})`)
     .join(", ") || "-";
 
 const ZonesPage = () => {
@@ -276,7 +279,7 @@ const ZonesPage = () => {
             Subscription Zones
           </h2>
           <p className="mt-0.5 text-xs sm:text-[13px] text-slate-400">
-            Define delivery coverage areas, morning/evening windows, and per-drop fees for monthly subscriptions.
+            Define delivery coverage areas, mid-day/evening windows, and per-drop fees for monthly subscriptions.
           </p>
         </div>
 

@@ -43,7 +43,7 @@ const featurePillars = [
     Icon: ShieldCheck,
     title: "Flexible Subscriptions",
     description:
-      "Daily, alternate-day, or custom morning delivery plans with one-click pause control.",
+      "Daily, alternate-day, or custom delivery plans with one-click pause control.",
   },
   {
     id: 4,
@@ -69,7 +69,7 @@ const farmStats = [
     number: "100%",
     label: "Pure Cow Milk",
     description:
-      "Zero water added, zero preservatives—straight from morning milking to your home.",
+      "Zero water added, zero preservatives—straight pure milk from farm to your home.",
     image:
       "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=600&q=80",
   },
@@ -78,7 +78,7 @@ const farmStats = [
     number: "4K+",
     label: "Litres per week",
     description:
-      "Fresh morning milk delivered on time to hundreds of happy families across the city.",
+      "Fresh milk delivered on time to hundreds of happy families across the city.",
     image:
       "https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?auto=format&fit=crop&w=600&q=80",
   },
@@ -95,9 +95,9 @@ const subscriptionHighlights = [
   {
     id: 2,
     Icon: Sunrise,
-    title: "Fresh Morning Doorstep Drop",
+    title: "Fresh Milk Doorstep Drop",
     description:
-      "Milked at dawn, chilled immediately, and delivered quietly to your doorstep every morning.",
+      "Milked at dawn, chilled immediately, and delivered quietly to your doorstep every day.",
   },
   {
     id: 3,
@@ -138,12 +138,12 @@ const About = () => {
         </motion.div>
 
         {/* Bottom Organic Wave Divider */}
-        <div className="absolute bottom-[-1px] left-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
+        <div className="absolute -bottom-px left-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
           <svg
             viewBox="0 0 1440 100"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-[50px] sm:h-[75px] lg:h-[95px]"
+            className="w-full h-[50px] sm:h-18.75 lg:h-23.75"
             preserveAspectRatio="none"
           >
             <path
@@ -179,7 +179,7 @@ const About = () => {
               <p className="mt-4 text-sm sm:text-[15px] text-slate-600 dm-medium leading-relaxed">
                 At Nature&apos;s Dairy, we focus exclusively on producing 100%
                 pure, unadulterated cow milk. From ethical cattle care to
-                chilled morning doorstep delivery, every step is designed to
+                chilled doorstep delivery, every step is designed to
                 protect natural nutrition and freshness.
               </p>
 
@@ -236,7 +236,7 @@ const About = () => {
                   className="text-left group"
                 >
                   <div className="w-14 h-14 rounded-full bg-[#48AD3E] text-white flex items-center justify-center shadow-md shadow-[#48AD3E]/25 group-hover:bg-[#1F2A8C] transition-colors duration-300">
-                    <Icon className="w-6 h-6 stroke-[2]" />
+                    <Icon className="w-6 h-6 stroke-2" />
                   </div>
                   <h3 className="mt-4 text-[15px] md:text-[18px] outfit-bold text-[#1F2A8C] group-hover:text-[#48AD3E] transition-colors">
                     {item.title}
@@ -333,7 +333,7 @@ const About = () => {
               className="rounded-3xl bg-white border border-[#48AD3E]/20 shadow-[0_18px_50px_rgba(31,42,140,0.07)] p-7 sm:p-11 lg:p-14 text-center"
             >
               <span className="inline-block px-4 py-1.5 rounded-full bg-[#48AD3E]/10 text-[#48AD3E] text-xs font-bold tracking-wider uppercase">
-                Hassle-Free Morning Routine
+                Hassle-Free Routine
               </span>
 
               <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[42px] outfit-bold text-[#1F2A8C] leading-tight tracking-tight">
@@ -343,7 +343,7 @@ const About = () => {
               <p className="mt-3.5 max-w-2xl mx-auto text-sm sm:text-[15px] text-slate-600 dm-medium leading-relaxed">
                 Never worry about running out of pure milk again. With
                 Nature&apos;s Dairy monthly subscription, you enjoy exclusive
-                subscriber discounts, priority morning delivery, and complete
+                subscriber discounts, priority day shift delivery, and complete
                 flexibility over your delivery days.
               </p>
 
@@ -388,7 +388,7 @@ const About = () => {
                 >
                   <Link
                     to="/subscribe"
-                    className="group relative inline-flex items-center justify-center overflow-hidden min-w-[230px] px-9 py-4 rounded-full bg-[#48AD3E] text-white text-sm font-bold shadow-lg shadow-[#48AD3E]/25 transition-colors duration-300"
+                    className="group relative inline-flex items-center justify-center overflow-hidden min-w-57.5 px-9 py-4 rounded-full bg-[#48AD3E] text-white text-sm font-bold shadow-lg shadow-[#48AD3E]/25 transition-colors duration-300"
                   >
                     <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 w-64 h-64 rounded-full bg-[#1F2A8C] scale-0 group-hover:scale-125 transition-transform duration-500 ease-out pointer-events-none" />
                     <span className="relative z-10">Start Milk Subscription</span>

@@ -41,7 +41,7 @@ const DeliveriesPage = () => {
             Daily Delivery Schedule
           </h2>
           <p className="text-xs sm:text-[13px] text-slate-400">
-            Manage and print morning &amp; evening milk delivery manifests by zone.
+            Manage and print mid-day &amp; evening milk delivery manifests by zone.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ const DeliveriesPage = () => {
               className={inputClass}
             >
               <option value="">All slots</option>
-              <option value="morning">Morning</option>
+              <option value="mid_day">Mid Day</option>
               <option value="evening">Evening</option>
             </select>
           </Field>
@@ -314,7 +314,7 @@ const DeliveriesPage = () => {
                       </td>
 
                       <td className="px-5 py-3.5">
-                        <Badge tone={d.slot === "morning" ? "green" : "blue"}>
+                        <Badge tone={d.slot === "mid_day" ? "green" : "blue"}>
                           <Clock className="h-3 w-3" />
                           {label(d.slot)}
                         </Badge>

@@ -16,7 +16,7 @@ import {
   Plus,
   Receipt,
   Sparkles,
-  Sunrise,
+  Sun,
   Sunset,
   PackageOpen,
 } from "lucide-react";
@@ -69,7 +69,7 @@ const Subscribe = () => {
   const [quantity, setQuantity] = useState(1);
   const [frequency, setFrequency] = useState("daily");
   const [days, setDays] = useState([]);
-  const [slot, setSlot] = useState("morning");
+  const [slot, setSlot] = useState("mid_day");
   const [startDate, setStartDate] = useState(defaultStart);
   const [endDate, setEndDate] = useState("");
   const [addressId, setAddressId] = useState("");
@@ -108,7 +108,7 @@ const Subscribe = () => {
   const address = addresses.find((a) => a._id === addressId);
   const zone = zones.find((z) => z._id === zoneIdOf(address)); // only active zones are in the list
 
-  const availableSlots = useMemo(() => ["morning", "evening"].filter((s) => zone?.slots?.[s]?.enabled), [zone]);
+  const availableSlots = useMemo(() => ["mid_day", "evening"].filter((s) => zone?.slots?.[s]?.enabled), [zone]);
   useEffect(() => {
     if (zone && availableSlots.length && !availableSlots.includes(slot)) setSlot(availableSlots[0]);
   }, [zone, availableSlots, slot]);
@@ -300,7 +300,7 @@ const Subscribe = () => {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#48AD3E]">
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>Flexible Morning Delivery</span>
+                  <span>Flexible Mid-day Delivery</span>
                 </div>
                 <h1 className="mt-0.5 text-2xl sm:text-3xl outfit-bold text-[#1F2A8C]">Milk subscription</h1>
                 <p className="mt-1 text-sm sm:text-[15px] text-slate-600 dm-medium">
@@ -571,7 +571,7 @@ const Subscribe = () => {
                   <div className="grid gap-3 sm:grid-cols-2">
                     {availableSlots.map((s) => {
                       const active = slot === s;
-                      const SlotIcon = s === "morning" ? Sunrise : Sunset;
+                      const SlotIcon = s === "mid_day" ? Sun : Sunset;
                       return (
                         <label
                           key={s}

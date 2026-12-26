@@ -456,7 +456,7 @@ const MySubscriptions = () => {
                 )}
               </div>
               <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                Manage your recurring morning milk deliveries, pause dates, or
+                Manage your recurring milk deliveries, pause dates, or
                 skip individual days.
               </p>
             </div>
