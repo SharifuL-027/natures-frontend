@@ -1,12 +1,12 @@
 import { Printer } from "lucide-react";
 
-// Shop details shown at the top of every invoice. Put your logo in /public and set its name here.
+
 const SHOP = {
   name: "Nature's Dairy",
   tagline: "Farm-fresh dairy, delivered",
-  logo: "https://res.cloudinary.com/kpuio2i4/image/upload/v1795672744/PNG_01_s1fvuu.png",
-  phone: "8801332544429", 
-  address: "", 
+  logo: "https://res.cloudinary.com/kpuio2i4/image/upload/v1795672744/PNG_01_s1fvuu.png", 
+  phone: "8801332544429",
+  address: "Ground Floor, Era Tower, 147/D Green Rd, Dhaka-1215, Bangladesh", 
 };
 
 // Escape user-provided text before putting it into the invoice HTML
@@ -26,7 +26,8 @@ const dateText = (d) =>
 const buildInvoiceHtml = (order) => {
   const a = order.shippingAddress || {};
   const address = [a.addressLine, a.area, a.district].filter(Boolean).join(", ");
-  const logoUrl = SHOP.logo ? `${window.location.origin}${SHOP.logo}` : "";
+  // Works for both a full link (https://...) and a file in /public (/logo.png)
+  const logoUrl = SHOP.logo ? new URL(SHOP.logo, window.location.origin).href : "";
 
   const rows = (order.items || [])
     .map(

@@ -6,60 +6,60 @@ import { catalogApi } from "../../api/endpoints";
 import ProductCard from "../shared/ProductCard";
 
 // Shown only when the shop has no products yet (or the API is not reachable)
-// const fallbackProducts = [
-//   {
-//     _id: "1",
-//     slug: "fresh-cow-milk-500ml",
-//     name: "Fresh Cow Milk (500ml)",
-//     isSubscribable: true,
-//     images: [
-//       {
-//         url: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80",
-//       },
-//     ],
-//     variants: [{ label: "500 ml Bottle", price: 50, stock: 25 }],
-//   },
-//   {
-//     _id: "2",
-//     slug: "pure-farm-cow-milk-1l",
-//     name: "Pure Farm Cow Milk (1L)",
-//     isSubscribable: true,
-//     images: [
-//       {
-//         url: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80",
-//       },
-//     ],
-//     variants: [
-//       { label: "1 Litre Bottle", price: 95, compareAtPrice: 105, stock: 30 },
-//     ],
-//   },
-//   {
-//     _id: "3",
-//     slug: "morning-raw-cow-milk-2l",
-//     name: "Morning Raw Cow Milk (2L)",
-//     isSubscribable: true,
-//     images: [
-//       {
-//         url: "https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?auto=format&fit=crop&w=600&q=80",
-//       },
-//     ],
-//     variants: [{ label: "2 Litre Jar", price: 185, stock: 18 }],
-//   },
-//   {
-//     _id: "4",
-//     slug: "family-value-cow-milk-5l",
-//     name: "Family Value Cow Milk (5L)",
-//     isSubscribable: true,
-//     images: [
-//       {
-//         url: "https://images.unsplash.com/photo-1600788907416-456578634209?auto=format&fit=crop&w=600&q=80",
-//       },
-//     ],
-//     variants: [
-//       { label: "5 Litre Can", price: 450, compareAtPrice: 480, stock: 12 },
-//     ],
-//   },
-// ];
+const fallbackProducts = [
+  {
+    _id: "1",
+    slug: "fresh-cow-milk-500ml",
+    name: "Fresh Cow Milk (500ml)",
+    isSubscribable: true,
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80",
+      },
+    ],
+    variants: [{ label: "500 ml Bottle", price: 50, stock: 25 }],
+  },
+  {
+    _id: "2",
+    slug: "pure-farm-cow-milk-1l",
+    name: "Pure Farm Cow Milk (1L)",
+    isSubscribable: true,
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80",
+      },
+    ],
+    variants: [
+      { label: "1 Litre Bottle", price: 95, compareAtPrice: 105, stock: 30 },
+    ],
+  },
+  {
+    _id: "3",
+    slug: "morning-raw-cow-milk-2l",
+    name: "Morning Raw Cow Milk (2L)",
+    isSubscribable: true,
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?auto=format&fit=crop&w=600&q=80",
+      },
+    ],
+    variants: [{ label: "2 Litre Jar", price: 185, stock: 18 }],
+  },
+  {
+    _id: "4",
+    slug: "family-value-cow-milk-5l",
+    name: "Family Value Cow Milk (5L)",
+    isSubscribable: true,
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1600788907416-456578634209?auto=format&fit=crop&w=600&q=80",
+      },
+    ],
+    variants: [
+      { label: "5 Litre Can", price: 450, compareAtPrice: 480, stock: 12 },
+    ],
+  },
+];
 
 // Featured products first. If none are marked as featured, show the newest ones.
 const fetchPopular = async () => {

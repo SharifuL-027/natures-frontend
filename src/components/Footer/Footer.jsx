@@ -253,7 +253,7 @@ const Footer = () => {
               Address
             </h4>
             <p className="mt-2 text-sm font-semibold text-white">
-              147/D Green Road, Dhaka, Bangladesh, Dhaka, Bangladesh
+              Ground Floor, Era Tower, 147/D Green Rd, Dhaka-1215, Bangladesh
             </p>
           </motion.div>
 
