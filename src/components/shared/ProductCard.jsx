@@ -113,9 +113,9 @@ const ProductCard = ({ product }) => {
               }`}
             >
               {added ? (
-                <Check className="w-[18px] h-[18px] stroke-[2.6]" />
+                <Check className="w-4.5 h-4.5 stroke-[2.6]" />
               ) : (
-                <ShoppingCart className="w-[18px] h-[18px] stroke-[2.2]" />
+                <ShoppingCart className="w-4.5 h-4.5 stroke-[2.2]" />
               )}
             </button>
           ) : (
