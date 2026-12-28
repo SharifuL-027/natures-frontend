@@ -13,8 +13,8 @@ const bannerImage =
 
 const subscriptionFeatures = [
   {
-    title: "Daily Morning Delivery",
-    subtitle: "Fresh raw cow milk delivered before 7:30 AM",
+    title: "Everyday Delivery",
+    subtitle: "Fresh raw cow milk delivered to your doorstep everyday",
     icon: Truck,
   },
   {

@@ -13,7 +13,7 @@ const fatOptions = [
   {
     percent: "0.5%",
     label: "Skimmed Light",
-    note: "Ultra-low fat morning milk, ideal for fitness & light daily diet.",
+    note: "Ultra-low fat milk, ideal for fitness & light daily diet.",
   },
   {
     percent: "1.5%",
@@ -28,7 +28,7 @@ const fatOptions = [
   {
     percent: "3.5%",
     label: "Whole Farm Milk",
-    note: "Pure, unprocessed whole cow milk straight from our morning milking.",
+    note: "Pure, unprocessed whole cow milk straight from our farm.",
   },
   {
     percent: "6%",
@@ -191,7 +191,7 @@ const rightHighlights = [
     titleLine1: "High Quality",
     titleLine2: "Raw Milk",
     description:
-      "Chilled immediately after morning milking to lock in natural nutrients and farm-fresh taste.",
+      "Chilled immediately after milking to lock in natural nutrients and farm-fresh taste.",
   },
 ];
 

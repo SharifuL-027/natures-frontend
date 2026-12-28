@@ -19,10 +19,10 @@ const slides = [
     id: 2,
     image:
       "https://res.cloudinary.com/nyzot6mf/image/upload/v1797833544/Gemini_Generated_Image_82f8018fa85c6461.jpg",
-    titleLine1: "Morning Doorstep",
+    titleLine1: "Everyday Doorstep",
     titleLine2: "Milk Delivery",
     description:
-      "Zero preservatives, zero water added—hygienically sealed fresh cow milk delivered straight from Nature's Dairy farms every morning.",
+      "Zero preservatives, zero water added—hygienically sealed fresh cow milk delivered straight from Nature's Dairy farms everyday.",
     primaryBtn: { text: "Start Milk Plan", link: "/subscribe" },
     secondaryBtn: { text: "Contact us", link: "/contacts" },
   },

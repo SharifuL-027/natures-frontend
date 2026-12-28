@@ -37,7 +37,7 @@ const faqItems = [
     category: "Orders & Delivery",
     question: "What time will my fresh milk arrive?",
     answer:
-      "Subscription deliveries are zone-based and arrive in your selected morning or evening slot window. Your available slot timings are shown automatically during checkout on the Subscribe page after you select your delivery address.",
+      "Subscription deliveries are zone-based and arrive in your selected mid-day or evening slot window. Your available slot timings are shown automatically during checkout on the Subscribe page after you select your delivery address.",
   },
   {
     id: 5,
