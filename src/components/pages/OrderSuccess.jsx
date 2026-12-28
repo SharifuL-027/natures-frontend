@@ -1,6 +1,7 @@
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../store/authStore";
 import { formatPrice } from "../../utils/Format";
+import { InvoiceButton } from "../shared/Invoice";
 
 const OrderSuccess = () => {
   const { state } = useLocation();
@@ -50,6 +51,12 @@ const OrderSuccess = () => {
       )}
 
       <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <InvoiceButton
+          order={order}
+          className="inline-flex items-center gap-2 rounded-lg border border-[#1F2A8C] px-5 py-2.5 font-semibold text-[#1F2A8C] hover:bg-slate-50 cursor-pointer"
+        >
+          Download invoice
+        </InvoiceButton>
         <Link
           to={`/track-order?order=${order.orderNumber}`}
           className="rounded-lg border border-[#48AD3E] px-5 py-2.5 font-semibold text-[#48AD3E] hover:bg-emerald-50"

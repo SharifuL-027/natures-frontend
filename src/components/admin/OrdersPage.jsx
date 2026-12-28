@@ -16,6 +16,7 @@ import {
 import { adminOrderApi } from "../../api/admin";
 import { Badge, ErrorBox, Field, Modal, inputClass } from "./adminUi";
 import Pager from "./Pager";
+import { InvoiceButton } from "../shared/Invoice";
 import { formatDateTime, label, money } from "./format";
 
 const STATUSES = [
@@ -197,11 +198,16 @@ const OrderModal = ({ order, onClose }) => {
 
         {/* Update Status Actions */}
         <div className="border-t border-slate-100 pt-4">
-          <div className="mb-3 flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Current Status:
-            </span>
-            <Badge tone={tone(order.status)}>{label(order.status)}</Badge>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Current Status:
+              </span>
+              <Badge tone={tone(order.status)}>{label(order.status)}</Badge>
+            </div>
+            <InvoiceButton order={order} className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#405189] transition hover:bg-[#405189] hover:text-white cursor-pointer">
+              Print invoice
+            </InvoiceButton>
           </div>
 
           {next.length === 0 ? (
@@ -520,6 +526,10 @@ const OrdersPage = () => {
                     </td>
 
                     <td className="px-5 py-3.5 text-right">
+                      <div className="inline-flex items-center gap-2">
+                      <InvoiceButton order={o} className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#405189] transition hover:bg-[#405189] hover:text-white cursor-pointer">
+                        Invoice
+                      </InvoiceButton>
                       <button
                         type="button"
                         onClick={() => setSelected(o)}
@@ -528,6 +538,7 @@ const OrdersPage = () => {
                         <Eye className="h-3.5 w-3.5" />
                         <span>View</span>
                       </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

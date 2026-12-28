@@ -24,6 +24,8 @@ const emptyForm = {
   name: "",
   city: "Dhaka",
   areas: "",
+  deliveryCharge: "0",
+  freeDeliveryAbove: "0",
   subscriptionDeliveryCharge: "0",
   slots: {
     mid_day: { ...SLOT_DEFAULTS.mid_day },
@@ -42,6 +44,8 @@ const toForm = (z) => ({
   name: z.name,
   city: z.city || "",
   areas: (z.areas || []).join("\n"),
+  deliveryCharge: String(z.deliveryCharge ?? 0),
+  freeDeliveryAbove: String(z.freeDeliveryAbove ?? 0),
   subscriptionDeliveryCharge: String(z.subscriptionDeliveryCharge ?? 0),
   slots: {
     mid_day: slotToForm(z.slots?.mid_day, "mid_day"),
@@ -63,6 +67,8 @@ const toPayload = (f) => ({
     .split(/[\n,]/)
     .map((a) => a.trim())
     .filter(Boolean),
+  deliveryCharge: Number(f.deliveryCharge || 0),
+  freeDeliveryAbove: Number(f.freeDeliveryAbove || 0),
   subscriptionDeliveryCharge: Number(f.subscriptionDeliveryCharge || 0),
   slots: {
     mid_day: slotPayload(f.slots.mid_day),
@@ -167,7 +173,7 @@ const ZoneForm = ({ zone, onClose }) => {
 
         <Field
           label="Areas in this zone"
-          hint="One per line. Customers can check these names for delivery."
+          hint="One per line. Customers pick one of these at checkout. Leave empty to let them type any area."
         >
           <textarea
             name="areas"
@@ -179,9 +185,32 @@ const ZoneForm = ({ zone, onClose }) => {
           />
         </Field>
 
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Order delivery charge (৳)" hint="Normal product orders. 0 = free">
+            <input
+              type="number"
+              min="0"
+              name="deliveryCharge"
+              value={form.deliveryCharge}
+              onChange={onText}
+              className={inputClass}
+            />
+          </Field>
+          <Field label="Free delivery above (৳)" hint="Normal orders. 0 = never free">
+            <input
+              type="number"
+              min="0"
+              name="freeDeliveryAbove"
+              value={form.freeDeliveryAbove}
+              onChange={onText}
+              className={inputClass}
+            />
+          </Field>
+        </div>
+
         <Field
-          label="Delivery charge per delivery (৳)"
-          hint="Charged on each milk delivery. 0 = free"
+          label="Milk delivery charge per delivery (৳)"
+          hint="Charged on each milk subscription delivery. 0 = free"
           className="max-w-xs"
         >
           <input
@@ -276,10 +305,10 @@ const ZonesPage = () => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-[#495057]">
-            Subscription Zones
+            Delivery Zones
           </h2>
           <p className="mt-0.5 text-xs sm:text-[13px] text-slate-400">
-            Define delivery coverage areas, mid-day/evening windows, and per-drop fees for monthly subscriptions.
+            Define where we deliver, the charge for normal orders, and the mid-day/evening windows and fees for milk subscriptions.
           </p>
         </div>
 
@@ -372,8 +401,8 @@ const ZonesPage = () => {
       <div className="flex items-start gap-2.5 rounded-xl border border-[#405189]/15 bg-white px-4 py-3.5 text-xs text-slate-600 shadow-[0_1px_2px_rgba(56,65,74,0.04)] leading-relaxed">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#405189]" />
         <p>
-          Milk subscriptions are delivered only in these zones. Normal products go all over Bangladesh (see{" "}
-          <b>Delivery charges</b>). A zone with existing addresses or subscriptions cannot be deleted—switch it off instead.
+          Both normal orders and milk subscriptions are delivered only inside these zones. Customers cannot order outside an active zone.
+          A zone with existing addresses or subscriptions cannot be deleted—switch it off instead.
         </p>
       </div>
 
@@ -389,11 +418,11 @@ const ZonesPage = () => {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-sm">
+          <table className="w-full min-w-170 text-left text-sm">
             <thead className="border-b border-slate-200/80 bg-[#F3F6F9] text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-5 py-3.5">Zone &amp; Areas</th>
-                <th className="px-5 py-3.5">Charge per delivery</th>
+                <th className="px-5 py-3.5">Charges</th>
                 <th className="px-5 py-3.5">Delivery Slots</th>
                 <th className="px-5 py-3.5">Status</th>
                 <th className="px-5 py-3.5 text-right">Actions</th>
@@ -453,6 +482,10 @@ const ZonesPage = () => {
                           Free
                         </span>
                       )}
+                      <p className="mt-1 text-[11px] text-slate-400">
+                        Orders: {z.deliveryCharge > 0 ? `৳${z.deliveryCharge}` : "Free"}
+                        {z.freeDeliveryAbove > 0 ? ` · free above ৳${z.freeDeliveryAbove}` : ""}
+                      </p>
                     </td>
 
                     <td className="px-5 py-3.5">
