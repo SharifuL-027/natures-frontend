@@ -4,6 +4,7 @@ import { useMutation, useQueries } from "@tanstack/react-query";
 import { orderApi } from "../../api/endpoints";
 import { getErrorMessage, getFieldErrors } from "../../api/axios";
 import { formatDateTime, formatPrice, label } from "../../utils/Format";
+import { InvoiceButton } from "../shared/Invoice";
 import { getGuestOrders, isValidBdPhone, normalizePhone, removeGuestOrder, saveGuestOrder } from "../../utils/guestOrders";
 
 const inputClass =
@@ -42,6 +43,9 @@ const OrderCard = ({ order }) => (
     <p className="mt-2 text-xs text-slate-500">
       Payment: {order.payment.method.toUpperCase()} ({label(order.payment.status)})
     </p>
+    <div className="mt-3">
+      <InvoiceButton order={order} />
+    </div>
   </div>
 );
 

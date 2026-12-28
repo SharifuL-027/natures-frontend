@@ -19,7 +19,7 @@ import {
   Receipt,
 } from "lucide-react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { orderApi, settingsApi } from "../../api/endpoints";
+import { orderApi, zoneApi } from "../../api/endpoints";
 import { getErrorMessage, getFieldErrors } from "../../api/axios";
 import { useAuth } from "../../store/authStore";
 import { useCart } from "../../store/cartStore";
@@ -30,7 +30,7 @@ import { isValidBdPhone, normalizePhone, saveGuestOrder } from "../../utils/gues
 const inputClass =
   "w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-[#1F2A8C] placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-[#48AD3E] focus:ring-4 focus:ring-[#48AD3E]/15";
 
-const emptyForm = { fullName: "", phone: "", district: "", area: "", addressLine: "", landmark: "", note: "" };
+const emptyForm = { fullName: "", phone: "", zoneId: "", area: "", addressLine: "", landmark: "", note: "" };
 
 const Checkout = () => {
   const navigate = useNavigate();
@@ -41,10 +41,10 @@ const Checkout = () => {
   const [form, setForm] = useState(emptyForm);
   const [formError, setFormError] = useState("");
 
-  // District list and delivery charges. Normal orders are delivered all over Bangladesh.
-  const settings = useQuery({ queryKey: ["shipping-settings"], queryFn: settingsApi.shipping });
-  const districts = settings.data?.districts || [];
-  const shipping = settings.data?.shipping;
+  // Normal orders are delivered only inside the active delivery zones (the same zones as milk subscriptions)
+  const zonesQ = useQuery({ queryKey: ["zones"], queryFn: zoneApi.list });
+  const zones = zonesQ.data?.zones || [];
+  const zone = zones.find((z) => z._id === form.zoneId);
 
   // Logged-in user: start with their name and phone
   useEffect(() => {
@@ -62,7 +62,7 @@ const Checkout = () => {
         shipping: {
           fullName: form.fullName.trim(),
           phone: phoneNumber,
-          district: form.district,
+          zoneId: form.zoneId,
           area: form.area.trim(),
           addressLine: form.addressLine.trim(),
           ...(form.landmark.trim() && { landmark: form.landmark.trim() }),
@@ -82,12 +82,15 @@ const Checkout = () => {
 
   const subtotal = cart?.subtotal || 0;
   // Same rule as the server (the server decides the real charge)
-  const free = shipping && shipping.freeDeliveryAbove > 0 && subtotal >= shipping.freeDeliveryAbove;
-  const delivery =
-    !shipping || !form.district ? null : free ? 0 : form.district === "Dhaka" ? shipping.insideDhakaCharge : shipping.outsideDhakaCharge;
+  const free = Boolean(zone) && zone.freeDeliveryAbove > 0 && subtotal >= zone.freeDeliveryAbove;
+  const delivery = !zone ? null : free ? 0 : zone.deliveryCharge || 0;
   const total = subtotal + (delivery || 0);
 
-  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const onChange = (e) => {
+    const { name, value } = e.target;
+    // A new zone has its own areas, so clear the previous area
+    setForm(name === "zoneId" ? { ...form, zoneId: value, area: "" } : { ...form, [name]: value });
+  };
   const fieldErrors = getFieldErrors(place.error || {});
   const Err = ({ name }) =>
     fieldErrors[name] ? <p className="mt-1.5 text-xs font-medium text-red-600">{fieldErrors[name]}</p> : null;
@@ -98,8 +101,8 @@ const Checkout = () => {
       setFormError("Please enter a valid phone number, e.g. 01XXXXXXXXX or +8801XXXXXXXXX");
       return;
     }
-    if (!form.district) {
-      setFormError("Please select your district");
+    if (!form.zoneId) {
+      setFormError("Please select your delivery area");
       return;
     }
     setFormError("");
@@ -201,6 +204,13 @@ const Checkout = () => {
                   </div>
                 )}
 
+                {!zonesQ.isPending && zones.length === 0 && (
+                  <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-xs sm:text-sm font-medium text-amber-800">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                    <span>We are not taking orders for any area right now. Please check back soon.</span>
+                  </div>
+                )}
+
                 {/* Full Name & Phone */}
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -249,25 +259,26 @@ const Checkout = () => {
                 {/* District & Thana / Area */}
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="district" className="mb-1.5 block text-xs sm:text-sm font-bold text-[#1F2A8C]">
-                      District
+                    <label htmlFor="zoneId" className="mb-1.5 block text-xs sm:text-sm font-bold text-[#1F2A8C]">
+                      Delivery zone
                     </label>
                     <select
-                      id="district"
-                      name="district"
-                      value={form.district}
+                      id="zoneId"
+                      name="zoneId"
+                      value={form.zoneId}
                       onChange={onChange}
                       className={`${inputClass} font-medium`}
                       required
                     >
-                      <option value="">Select your district</option>
-                      {districts.map((d) => (
-                        <option key={d} value={d}>
-                          {d}
+                      <option value="">Select your delivery zone</option>
+                      {zones.map((z) => (
+                        <option key={z._id} value={z._id}>
+                          {z.name}
+                          {z.city ? `, ${z.city}` : ""}
                         </option>
                       ))}
                     </select>
-                    <Err name="shipping.district" />
+                    <Err name="shipping.zoneId" />
                   </div>
 
                   <div>
@@ -276,15 +287,33 @@ const Checkout = () => {
                     </label>
                     <div className="relative">
                       <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#48AD3E]" />
-                      <input
-                        id="area"
-                        name="area"
-                        placeholder="e.g. Dhanmondi, Uttara"
-                        value={form.area}
-                        onChange={onChange}
-                        className={`${inputClass} pl-10`}
-                        required
-                      />
+                      {zone?.areas?.length > 0 ? (
+                        <select
+                          id="area"
+                          name="area"
+                          value={form.area}
+                          onChange={onChange}
+                          className={`${inputClass} pl-10 font-medium`}
+                          required
+                        >
+                          <option value="">Select your area</option>
+                          {zone.areas.map((a) => (
+                            <option key={a} value={a}>
+                              {a}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        <input
+                          id="area"
+                          name="area"
+                          placeholder="e.g. Dhanmondi, Uttara"
+                          value={form.area}
+                          onChange={onChange}
+                          className={`${inputClass} pl-10`}
+                          required
+                        />
+                      )}
                     </div>
                     <Err name="shipping.area" />
                   </div>
@@ -365,7 +394,7 @@ const Checkout = () => {
                     <div>
                       <p className="text-sm sm:text-base font-bold text-[#1F2A8C]">Cash on Delivery (COD)</p>
                       <p className="mt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        You pay in cash when your fresh order arrives. We deliver all over Bangladesh.
+                        You pay in cash when your fresh order arrives. We currently deliver in selected areas of Dhaka.
                       </p>
                     </div>
                   </div>
@@ -457,13 +486,13 @@ const Checkout = () => {
                     <span>Delivery</span>
                   </span>
                   <span className={`font-semibold ${free ? "text-[#48AD3E]" : "text-[#1F2A8C]"}`}>
-                    {delivery === null ? "Select district" : free ? "Free" : formatPrice(delivery)}
+                    {delivery === null ? "Select area" : free ? "Free" : formatPrice(delivery)}
                   </span>
                 </div>
 
-                {shipping && !free && shipping.freeDeliveryAbove > 0 && (
+                {zone && !free && zone.freeDeliveryAbove > 0 && (
                   <p className="rounded-xl bg-[#F7F4EB] px-3 py-2 text-xs font-medium text-[#1F2A8C]/85">
-                    Free delivery above <b className="text-[#48AD3E]">{formatPrice(shipping.freeDeliveryAbove)}</b>
+                    Free delivery above <b className="text-[#48AD3E]">{formatPrice(zone.freeDeliveryAbove)}</b>
                   </p>
                 )}
 
