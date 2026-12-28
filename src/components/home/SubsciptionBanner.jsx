@@ -145,7 +145,7 @@ const SubscriptionBanner = () => {
               className="mt-5 max-w-[540px] text-sm sm:text-[15.5px] leading-relaxed text-white/80 dm-medium"
             >
               Subscribe once and get 100% pure, farm-fresh cow milk delivered to
-              your doorstep every morning. Choose your daily quantity, customize
+              your doorstep every day. Choose your daily quantity, customize
               delivery days, and pause or skip anytime with zero hassle.
             </motion.p>
 

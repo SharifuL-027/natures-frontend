@@ -250,7 +250,7 @@ const DairyJournalCta = () => (
           From Farm to Doorstep
         </span>
         <h3 className="mt-3 text-xl sm:text-2xl outfit-bold text-[#1F2A8C]">
-          Bring pure cow milk to your morning routine
+          Bring pure cow milk to your daily routine
         </h3>
         <p className="mt-1.5 text-sm text-slate-600 dm-medium leading-relaxed">
           Order fresh dairy anytime or start a flexible monthly milk plan with daily, alternate-day, or weekday delivery.
