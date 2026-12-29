@@ -14,6 +14,9 @@ import {
 const heroBannerImg =
   "https://res.cloudinary.com/kpuio2i4/image/upload/q_auto/f_auto/v1796289844/Gemini_Generated_Image_7k1g877k1g877k1g_sq6pm9.jpg";
 
+// 01332-544429 with Bangladesh country code (digits only for wa.me)
+const WHATSAPP_NUMBER = "8801332544429";
+
 const contactDetails = [
   {
     id: 1,
@@ -52,6 +55,7 @@ const Contacts = () => {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -62,12 +66,32 @@ const Contacts = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !message) {
       return;
     }
+
+    const formattedMessage = [
+      "Hello Nature's Dairy!",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Message: ${message}`,
+    ].join("\n");
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      formattedMessage
+    )}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    setWhatsappUrl(url);
     setSubmitted(true);
     setFormData({ name: "", email: "", message: "" });
-    setTimeout(() => setSubmitted(false), 5000);
+    setTimeout(() => setSubmitted(false), 7000);
   };
 
   return (
@@ -217,12 +241,20 @@ const Contacts = () => {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-6 flex items-center justify-center gap-2 rounded-2xl border border-[#48AD3E]/30 bg-[#48AD3E]/10 px-4 py-3 text-xs sm:text-sm font-bold text-[#1F2A8C]"
+              className="mt-6 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-[#48AD3E]/30 bg-[#48AD3E]/10 px-4 py-3 text-xs sm:text-sm font-bold text-[#1F2A8C]"
             >
               <CheckCircle2 className="w-5 h-5 text-[#48AD3E] shrink-0" />
-              <span>
-                Thank you! Your message has been sent to Nature&apos;s Dairy.
-              </span>
+              <span>Opening WhatsApp with your message...</span>
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#48AD3E] underline hover:text-[#1F2A8C]"
+                >
+                  Open WhatsApp
+                </a>
+              )}
             </motion.div>
           )}
 
