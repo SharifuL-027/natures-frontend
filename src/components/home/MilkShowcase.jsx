@@ -3,12 +3,11 @@ import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { Leaf } from "lucide-react";
 
-// 👉 আপনার দুধের বোতলের ব্যাকগ্রাউন্ড-রিমুভ করা PNG ছবিটি এখানে বসান:
-// import bottlePng from "../../assets/milk-bottle.png";
-const milkBottleImage =
-  "https://res.cloudinary.com/kpuio2i4/image/upload/v1798523329/Nature_s_Dairy_bottle_1L_ql7ycv_jwmf7k.png"; // যেমন: bottlePng অথবা "https://your-cloudinary-url.png"
 
-// বামপাশের ইন্টারঅ্যাক্টিভ মিল্ক ফ্যাট / পুষ্টিগুণ অপশন
+const milkBottleImage =
+  "https://res.cloudinary.com/kpuio2i4/image/upload/v1798523329/Nature_s_Dairy_bottle_1L_ql7ycv_jwmf7k.png"; 
+
+
 const fatOptions = [
   {
     percent: "0.5%",
