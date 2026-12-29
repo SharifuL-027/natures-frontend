@@ -57,7 +57,7 @@ const featurePillars = [
 const farmStats = [
   {
     id: 1,
-    number: "87+",
+    number: "50+",
     label: "Healthy Cows",
     description:
       "Pasture-raised local and crossbred dairy cows cared for by experienced veterinarians.",
